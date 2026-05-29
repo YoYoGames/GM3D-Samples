@@ -1,0 +1,953 @@
+# GM3D API
+
+Minimal discoverability index for GM3D API. Lists signatures with short
+descriptions. Please note that everything here is experimental and may
+change in future!
+
+## Structs
+
+### GM3D_Animation
+
+**Properties:**
+
+- `duration : real` - Gets animation duration in seconds.
+- `path : string` - Gets the animation name.
+
+### GM3D_AnimationComponent
+
+**Constructor:**
+
+`new GM3D_AnimationComponent()`
+
+**Properties:**
+
+- `isPlaying : bool` - Gets current playback state.
+
+**Methods:**
+
+- `getEnabled() : bool` - Gets enabled state.
+- `getSpeed() : real` - Gets playback speed.
+- `getTime() : real` - Gets current animation time.
+- `pause()` - Pauses playback (sets playing=false).
+- `play(animation : any, loop : bool)` - Starts playback.
+- `resume()` - Resumes playback (sets playing=true).
+- `setEnabled(enabled : bool)` - Sets enabled state.
+- `setSpeed(speed : real)` - Sets playback speed.
+- `setTime(time : real)` - Sets current animation time.
+
+### GM3D_CameraComponent
+
+**Constructor:**
+
+`new GM3D_CameraComponent()`
+
+**Properties:**
+
+- `renderTexture : int32` - Gets the camera's color render texture ID.
+- `depthTexture : int32` - Gets the camera's depth texture ID.
+
+**Methods:**
+
+- `getAlpha() : real` - Gets camera alpha.
+- `getAspectRatio() : real` - Gets aspect ratio.
+- `getEnabled() : bool` - Gets enabled state.
+- `getFar() : real` - Gets far plane distance.
+- `getFovY() : real` - Gets vertical field-of-view in radians.
+- `getNear() : real` - Gets near plane distance.
+- `getOrder() : real` - Gets camera render order.
+- `getOrthoHeight() : real` - Gets orthographic height.
+- `getOrthoWidth() : real` - Gets orthographic width.
+- `getProjection() : real` - Gets projection enum value.
+- `getRenderHeight() : int32` - Gets render height.
+- `getRenderSizeMode() : real` - Gets render size mode enum value.
+- `getRenderWidth() : int32` - Gets render width.
+- `getScreenRect() : array` - Gets screen rectangle as [x, y, width, height].
+- `getTarget() : real` - Gets render target enum value.
+- `setAlpha(alpha : real)` - Sets camera alpha clamped to [0, 1].
+- `setAspectRatio(aspectRatio : real)` - Sets aspect ratio.
+- `setEnabled(enabled : bool)` - Sets enabled state.
+- `setFar(farValue : real)` - Sets far plane distance.
+- `setFovY(fovYRadians : real)` - Sets vertical field-of-view in radians.
+- `setNear(nearValue : real)` - Sets near plane distance.
+- `setOrder(order : real)` - Sets camera render order.
+- `setOrthoHeight(height : real)` - Sets orthographic height.
+- `setOrthoWidth(width : real)` - Sets orthographic width.
+- `setProjection(projection : real)` - Sets projection enum value.
+- `setRenderHeight(height : int32)` - Sets render height.
+- `setRenderSizeMode(mode : real)` - Sets render size mode enum value.
+- `setRenderWidth(width : int32)` - Sets render width.
+- `setScreenRect(rect : array)` - Sets screen rectangle from [x, y, width, height].
+- `setTarget(target : real)` - Sets render target enum value.
+
+### GM3D_DualQuaternion
+
+**Constructor:**
+
+`new GM3D_DualQuaternion()`
+
+**Properties:**
+
+- `dual : object` - Dual (translation) quaternion component.
+- `real : object` - Real (rotation) quaternion component.
+
+**Methods:**
+
+- `add(rhs : object) : object` - Adds rhs component-wise and returns self.
+- `clone() : object` - Returns a new copy of self.
+- `conjugate() : object` - Conjugates self and returns self.
+- `copy(src : object) : object` - Copies src into self and returns self.
+- `decompose(translation : object, rotation : object) : object` - Decomposes self into translation and rotation outputs.
+- `dot(rhs : object) : real` - Returns dot product of self and rhs.
+- `equals(rhs : object) : bool` - Returns true if self and rhs are exactly equal.
+- `equalsEpsilon(rhs : object, epsilon? : real) : bool` - Returns true if self and rhs are equal within epsilon.
+- `exp() : object` - Applies dual quaternion exponential map to self and returns self.
+- `getRotation() : object` - Returns the rotation component of self.
+- `getTranslation() : object` - Returns the translation component of self.
+- `invert() : object` - Inverts self and returns self.
+- `length() : real` - Returns Euclidean length of self.
+- `lengthSq() : real` - Returns squared Euclidean length of self.
+- `log() : object` - Applies dual quaternion logarithm map to self and returns self.
+- `multiply(rhs : object) : object` - Multiplies self by rhs and returns self.
+- `multiplyScalar(s : real) : object` - Multiplies all components by scalar s and returns self.
+- `normalize() : object` - Normalizes self and returns self.
+- `normalizeSafe(epsilon? : real) : object` - Normalizes self using custom epsilon and returns self.
+- `pow(power : real) : object` - Raises self to a scalar power and returns self.
+- `sclerp(rhs : object, t : real) : object` - Screw-linearly interpolates self toward rhs by t and returns self.
+- `setDual(dual : object) : object` - Sets the dual quaternion component and returns self.
+- `setReal(real : object) : object` - Sets the real quaternion component and returns self.
+- `toMatrix() : object` - Converts self to a transform matrix.
+- `transformPoint(point : object) : object` - Transforms a point by self.
+- `transformVector(vector : object) : object` - Transforms a vector by self.
+
+**Static Methods:**
+
+- `fromMatrix(matrix : object) : object` - Creates a dual quaternion from a transform matrix.
+- `fromRealDual(real : object, dual : object) : object` - Creates a dual quaternion from real and dual parts.
+- `fromTranslationRotation(translation : object, rotation : object) : object` - Creates a dual quaternion from translation and rotation.
+- `identity() : object` - Returns a new identity dual quaternion.
+
+### GM3D_Euler
+
+**Constructor:**
+
+`new GM3D_Euler(x? : real, y? : real, z? : real, order? : string)`
+
+**Properties:**
+
+- `order : string` - Rotation order string (for example "XYZ").
+- `x : real` - Rotation around the X axis in radians.
+- `y : real` - Rotation around the Y axis in radians.
+- `z : real` - Rotation around the Z axis in radians.
+
+**Methods:**
+
+- `clone() : object` - Clones this object.
+- `copy(src : object) : object` - Copies source Euler and returns self.
+- `equals(rhs : object) : bool` - Compares Euler values for exact equality.
+- `set(x : real, y : real, z : real, order? : string) : object` - Sets Euler components and returns self.
+- `setOrder(order : string)` - Sets order.
+- `setX(x : real)` - Sets x.
+- `setY(y : real)` - Sets y.
+- `setZ(z : real)` - Sets z.
+
+### GM3D_EnvironmentVolumeComponent
+
+**Constructor:**
+
+`new GM3D_EnvironmentVolumeComponent()`
+
+**Methods:**
+
+- `getAmbientColor() : int32` - Gets ambient light color as packed integer (`0x00BBGGRR`).
+- `getEnabled() : bool` - Gets enabled state.
+- `getFogColor() : int32` - Gets fog color as packed integer (`0x00BBGGRR`).
+- `getFogEnabled() : bool` - Gets whether fog override is enabled.
+- `getFogEnd() : real` - Gets the fog end distance.
+- `getFogStart() : real` - Gets the fog start distance.
+- `getSize() : object` - Gets the AABB size (width, height, depth) as a Vec3.
+- `setAmbientColor(color : int32)` - Sets ambient light color from packed integer (`0x00BBGGRR`).
+- `setEnabled(enabled : bool)` - Sets enabled state.
+- `setFogColor(color : int32)` - Sets fog color from packed integer (`0x00BBGGRR`).
+- `setFogEnabled(enabled : bool)` - Sets whether fog override is enabled.
+- `setFogEnd(end : real)` - Sets the fog end distance.
+- `setFogStart(start : real)` - Sets the fog start distance.
+- `setSize(x : real, y : real, z : real)` - Sets the AABB size (width, height, depth). The volume is centered on the node's world-space position.
+
+### GM3D_LightComponent
+
+**Constructor:**
+
+`new GM3D_LightComponent()`
+
+**Methods:**
+
+- `getColor() : int32` - Gets light color as packed integer (`0x00BBGGRR`).
+- `getEnabled() : bool` - Gets enabled state.
+- `getInnerConeAngle() : real` - Gets inner cone angle in radians.
+- `getIntensity() : real` - Gets intensity.
+- `getOuterConeAngle() : real` - Gets outer cone angle in radians.
+- `getRange() : real` - Gets range.
+- `getType() : real` - Gets light type enum value.
+- `setColor(color : int32)` - Sets light color from packed integer (`0x00BBGGRR`).
+- `setEnabled(enabled : bool)` - Sets enabled state.
+- `setInnerConeAngle(angleRadians : real)` - Sets inner cone angle in radians.
+- `setIntensity(intensity : real)` - Sets intensity clamped to >= 0.
+- `setOuterConeAngle(angleRadians : real)` - Sets outer cone angle in radians.
+- `setRange(range : real)` - Sets range clamped to >= 0.
+- `setType(type : real)` - Sets light type enum value.
+
+### GM3D_Material
+
+**Constructor:**
+
+`new GM3D_Material(name : string)`
+
+**Methods:**
+
+- `clone() : object` - Clones this material into a new independent material handle.
+- `destroy()` - Clears material state (uniforms, textures, pipeline/shader assignments).
+- `getAlphaTestEnable() : bool` - Gets alpha-test enable flag.
+- `getAlphaTestRef() : int32` - Gets alpha-test reference value.
+- `getBlendEnable() : bool` - Gets alpha blend enable flag.
+- `getBlendEquation() : int32` - Gets blend equation for color in legacy equation numbering.
+- `getBlendEquationSepAlpha() : array` - Gets [equation, alphaEquation] in legacy equation numbering.
+- `getBlendMode() : int32` - Gets blend mode in legacy packed form.
+- `getBlendModeDest() : int32` - Gets destination blend factor (color).
+- `getBlendModeDestAlpha() : int32` - Gets destination blend factor (alpha).
+- `getBlendModeExt() : array` - Gets [src, dest] blend factors.
+- `getBlendModeExtSepAlpha() : array` - Gets [src, dest, srcAlpha, destAlpha] blend factors.
+- `getBlendModeSrc() : int32` - Gets source blend factor (color).
+- `getBlendModeSrcAlpha() : int32` - Gets source blend factor (alpha).
+- `getColorWriteEnable() : array` - Gets color-write enable flags as [red, green, blue, alpha] booleans.
+- `getCullMode() : int32` - Gets cull mode enum value.
+- `getFloat(name : string) : real` - Gets a float uniform value.
+- `getFloatArray(name : string) : array` - Gets a float uniform array.
+- `getFogEnable() : bool` - Gets fog-enable flag.
+- `getInt(name : string) : int32` - Gets an int uniform value.
+- `getIntArray(name : string) : array` - Gets an int uniform array.
+- `getLightingEnable() : bool` - Gets per-material lighting-enable flag.
+- `getName() : string` - Gets the material name.
+- `getShader() : any` - Gets the assigned shader. Currently always returns undefined (shader-to-asset mapping is not yet implemented).
+- `getStencilDepthFail() : int32` - Gets stencil op used when depth test fails after stencil pass.
+- `getStencilEnable() : bool` - Gets stencil-test enable flag.
+- `getStencilFail() : int32` - Gets stencil op used when stencil test fails.
+- `getStencilFunc() : int32` - Gets stencil compare function enum value.
+- `getStencilPass() : int32` - Gets stencil op used when both stencil and depth tests pass.
+- `getStencilReadMask() : int32` - Gets stencil read mask.
+- `getStencilRef() : int32` - Gets stencil reference value.
+- `getStencilWriteMask() : int32` - Gets stencil write mask.
+- `getTexture(name : string) : int32` - Gets the texture ID assigned to the named texture slot.
+- `getZFunc() : int32` - Gets depth compare function enum value.
+- `getZTestEnable() : bool` - Gets depth-test enable flag.
+- `getZWriteEnable() : bool` - Gets depth-write enable flag.
+- `setAlphaTestEnable(enable : bool)` - Sets alpha-test enable flag.
+- `setAlphaTestRef(ref : int32)` - Sets alpha-test reference value.
+- `setBlendEnable(enable : bool)` - Enables or disables alpha blending.
+- `setBlendEquation(equation : int32)` - Sets blend equation for color path.
+- `setBlendEquationSepAlpha(equation : int32, alphaEquation : int32)` - Sets [equation, alphaEquation].
+- `setBlendMode(blendMode : int32)` - Sets blend mode using legacy packed mode ID.
+- `setBlendModeExt(srcBlendMode : int32, destBlendMode : int32)` - Sets [src, dest] blend factors.
+- `setBlendModeExtSepAlpha(srcBlendMode : int32, destBlendMode : int32, srcAlphaBlendMode : int32, destAlphaBlendMode : int32)` - Sets [src, dest, srcAlpha, destAlpha] blend factors.
+- `setColorWriteEnable(red : bool, green : bool, blue : bool, alpha : bool)` - Sets color-write enable flags.
+- `setCullMode(cullMode : int32)` - Sets cull mode enum value.
+- `setFloat(name : string, value : real)` - Sets a float uniform value.
+- `setFloatArray(name : string, values : array)` - Sets a float uniform array.
+- `setFogEnable(enable : bool)` - Sets fog-enable flag while preserving fog color/start/end values.
+- `setInt(name : string, value : int32)` - Sets an int uniform value.
+- `setIntArray(name : string, values : array)` - Sets an int uniform array.
+- `setLightingEnable(enable : bool)` - Sets per-material lighting-enable flag.
+- `setName(name : string)` - Sets the material name.
+- `setShader(shader : any)` - Sets the shader used by this material.
+- `setStencilDepthFail(stencilOp : int32)` - Sets stencil op used when depth test fails after stencil pass.
+- `setStencilEnable(enable : bool)` - Sets stencil-test enable flag.
+- `setStencilFail(stencilOp : int32)` - Sets stencil op used when stencil test fails.
+- `setStencilFunc(func : int32)` - Sets stencil compare function enum value.
+- `setStencilPass(stencilOp : int32)` - Sets stencil op used when both stencil and depth tests pass.
+- `setStencilReadMask(mask : int32)` - Sets stencil read mask.
+- `setStencilRef(ref : int32)` - Sets stencil reference value.
+- `setStencilWriteMask(mask : int32)` - Sets stencil write mask.
+- `setTexture(name : string, texture : any)` - Sets a named texture slot.
+- `setZFunc(func : int32)` - Sets depth compare function enum value.
+- `setZTestEnable(enable : bool)` - Sets depth-test enable flag.
+- `setZWriteEnable(enable : bool)` - Sets depth-write enable flag.
+
+### GM3D_Matrix2
+
+**Constructor:**
+
+`new GM3D_Matrix2(n11? : real, n12? : real, n21? : real, n22? : real)`
+
+**Properties:**
+
+- `elements : array` - Matrix elements in column-major order (4 values).
+
+**Methods:**
+
+- `clone() : object` - Returns a new copy of self.
+- `copy(src : object) : object` - Copies src into self and returns self.
+- `determinant() : real` - Returns determinant of self.
+- `equals(rhs : object) : bool` - Returns true if self equals rhs.
+- `equalsEpsilon(rhs : object, epsilon? : real) : bool` - Returns true when self and rhs differ by at most epsilon.
+- `fromArray(source : array, offset? : int32) : object` - Loads elements from an array in column-major order and returns self.
+- `identity() : object` - Sets this matrix to identity and returns self.
+- `invert() : object` - Inverts self and returns self.
+- `isIdentity(epsilon? : real) : bool` - Returns true if self is identity within epsilon.
+- `addComponentwise(rhs : object) : object` - Adds rhs component-wise and returns self.
+- `subComponentwise(rhs : object) : object` - Subtracts rhs component-wise and returns self.
+- `mulComponentwise(rhs : object) : object` - Multiplies rhs component-wise and returns self.
+- `multiply(rhs : object) : object` - Post-multiplies self by rhs and returns self.
+- `multiplyMatrices(a : object, b : object) : object` - Sets self to a * b and returns self.
+- `multiplyScalar(s : real) : object` - Multiplies all elements by scalar s and returns self.
+- `premultiply(lhs : object) : object` - Pre-multiplies self by lhs and returns self.
+- `makeRotation(thetaRadians : real) : object` - Sets self as a 2D rotation matrix and returns self.
+- `rotate(thetaRadians : real) : object` - Rotates self by theta and returns self.
+- `makeScale(x : real, y : real) : object` - Sets self as a 2D scale matrix and returns self.
+- `scale(sx : real, sy : real) : object` - Scales self by sx and sy and returns self.
+- `set(n11 : real, n12 : real, n21 : real, n22 : real) : object` - Sets the elements of this matrix in row-major order and returns self.
+- `setFromMatrix3(source : object) : object` - Sets self from the upper-left 2x2 of a 3x3 matrix and returns self.
+- `setFromMatrix4(source : object) : object` - Sets self from the upper-left 2x2 of a 4x4 matrix and returns self.
+- `toArray(target? : array, offset? : int32) : array` - Writes self to an array in column-major order and returns that array.
+- `transformVector(vector : object) : object` - Transforms a Vec2 using this matrix.
+- `transpose() : object` - Transposes self and returns self.
+
+### GM3D_Matrix3
+
+**Properties:**
+
+- `elements : array` - Matrix elements in column-major order (9 values).
+
+**Methods:**
+
+- `clone() : object` - Returns a new copy of self.
+- `copy(src : object) : object` - Copies src into self and returns self.
+- `determinant() : real` - Returns determinant of self.
+- `equals(rhs : object) : bool` - Returns true if self equals rhs.
+- `equalsEpsilon(rhs : object, epsilon? : real) : bool` - Returns true when self and rhs differ by at most epsilon.
+- `extractBasis(xAxis : object, yAxis : object, zAxis : object) : object` - Extracts basis axes from self and returns self.
+- `fromArray(source : array, offset? : int32) : object` - Loads elements from an array in column-major order and returns self.
+- `getMaxScaleOnAxis() : real` - Returns maximum basis scale magnitude.
+- `getNormalMatrix(matrix4 : object) : object` - Sets self to the normal matrix derived from a 4x4 matrix and returns self.
+- `identity() : object` - Sets this matrix to identity and returns self.
+- `invert() : object` - Inverts self and returns self.
+- `isIdentity(epsilon? : real) : bool` - Returns true if self is identity within epsilon.
+- `addComponentwise(rhs : object) : object` - Adds rhs component-wise and returns self.
+- `subComponentwise(rhs : object) : object` - Subtracts rhs component-wise and returns self.
+- `mulComponentwise(rhs : object) : object` - Multiplies rhs component-wise and returns self.
+- `makeRotation(thetaRadians : real) : object` - Sets self as a 2D rotation matrix and returns self.
+- `makeScale(x : real, y : real) : object` - Sets self as a 2D scale matrix and returns self.
+- `makeTranslation(x : real, y : real) : object` - Sets self as a 2D translation matrix and returns self.
+- `multiply(rhs : object) : object` - Post-multiplies self by rhs and returns self.
+- `multiplyMatrices(a : object, b : object) : object` - Sets self to a * b and returns self.
+- `multiplyScalar(s : real) : object` - Multiplies all elements by scalar s and returns self.
+- `premultiply(lhs : object) : object` - Pre-multiplies self by lhs and returns self.
+- `rotate(thetaRadians : real) : object` - Rotates self by theta and returns self.
+- `scale(sx : real, sy : real) : object` - Scales self by sx and sy and returns self.
+- `setFromMatrix3(source : object) : object` - Copies values from another Matrix3 and returns self.
+- `setFromMatrix4(matrix : object) : object` - Sets self from the upper 3x3 of a 4x4 matrix and returns self.
+- `setUvTransform(tx : real, ty : real, sx : real, sy : real, rotationRadians : real, cx : real, cy : real) : object` - Sets self as a UV transform matrix and returns self.
+- `toArray(target? : array, offset? : int32) : array` - Writes self to an array in column-major order and returns that array.
+- `translate(tx : real, ty : real) : object` - Translates self by tx and ty and returns self.
+- `transpose() : object` - Transposes self and returns self.
+- `transposeIntoArray(target : array) : object` - Writes the transposed matrix to target and returns self.
+
+### GM3D_Matrix4
+
+**Constructor:**
+
+`new GM3D_Matrix4()`
+
+**Properties:**
+
+- `elements : array` - Matrix elements in column-major order (16 values).
+
+**Methods:**
+
+- `addComponentwise(rhs : object) : object` - Adds componentwise.
+- `clone() : object` - Clones this object.
+- `compose(translation : object, rotation : object, scale : object) : object` - Composes matrix from translation, rotation, and scale.
+- `copy(src : object) : object` - Copies source matrix and returns self.
+- `copyPosition(matrix : object) : object` - Copies position.
+- `decompose(position : object, quaternion : object, scale : object) : object` - Decomposes matrix into translation, rotation, and scale outputs.
+- `determinant() : real` - Computes determinant.
+- `equals(rhs : object) : bool` - Compares matrices for exact equality.
+- `equalsEpsilon(rhs : object, epsilon? : real) : bool` - equals epsilon.
+- `extractBasis(xAxis : object, yAxis : object, zAxis : object) : object` - extract basis.
+- `extractRotation(matrix : object) : object` - extract rotation.
+- `fromArray(source : array, offset? : int32) : object` - from array.
+- `getMaxScaleOnAxis() : real` - Gets max scale on axis.
+- `getRotation() : object` - Gets rotation.
+- `getScale() : object` - Gets scale.
+- `getTranslation() : object` - Gets translation.
+- `identity() : object` - Sets matrix to identity and returns self.
+- `invert() : object` - Inverts matrix and returns self.
+- `isIdentity(epsilon? : real) : bool` - Checks whether identity.
+- `lookAt(eye : object, target : object, up : object) : object` - look at.
+- `makeBasis(xAxis : object, yAxis : object, zAxis : object) : object` - make basis.
+- `makeOrthographic(left : real, right : real, top : real, bottom : real, nearPlane : real, farPlane : real, coordinateSystem? : int32, reversedDepth? : bool) : object` - make orthographic.
+- `makePerspective(left : real, right : real, top : real, bottom : real, nearPlane : real, farPlane : real, coordinateSystem? : int32, reversedDepth? : bool) : object` - make perspective.
+- `makeRotationAxis(axis : object, angleRadians : real) : object` - make rotation axis.
+- `makeRotationFromEuler(euler : object) : object` - make rotation from euler.
+- `makeRotationFromQuaternion(quaternion : object) : object` - make rotation from quaternion.
+- `makeRotationX(angleRadians : real) : object` - make rotation x.
+- `makeRotationY(angleRadians : real) : object` - make rotation y.
+- `makeRotationZ(angleRadians : real) : object` - make rotation z.
+- `makeScale(x : real, y : real, z : real) : object` - make scale.
+- `makeShear(xy : real, xz : real, yx : real, yz : real, zx : real, zy : real) : object` - make shear.
+- `makeTranslation(x : real, y : real, z : real) : object` - make translation.
+- `mulComponentwise(rhs : object) : object` - mul componentwise.
+- `multiply(rhs : object) : object` - Post-multiplies by rhs and returns self.
+- `multiplyMatrices(a : object, b : object) : object` - multiply matrices.
+- `multiplyScalar(s : real) : object` - multiply scalar.
+- `premultiply(lhs : object) : object` - Pre-multiplies by lhs and returns self.
+- `rotateEuler(eulerRadians : object) : object` - rotate euler.
+- `rotateQuat(rotation : object) : object` - rotate quat.
+- `rotateX(angleRadians : real) : object` - rotate x.
+- `rotateY(angleRadians : real) : object` - rotate y.
+- `rotateZ(angleRadians : real) : object` - rotate z.
+- `scale(s : real) : object` - Applies uniform scale and returns self.
+- `scaleComponentwise(scale : object) : object` - scale componentwise.
+- `setFromMatrix3(source : object) : object` - Sets from matrix3.
+- `setPosition(position : object) : object` - Sets position.
+- `subComponentwise(rhs : object) : object` - sub componentwise.
+- `toArray(target? : array, offset? : int32) : array` - to array.
+- `toEuler() : object` - to euler.
+- `transformDirection(direction : object) : object` - transform direction.
+- `transformPoint(point : object) : object` - transform point.
+- `transformVector(vector : object) : object` - transform vector.
+- `translate(translation : object) : object` - Applies translation and returns self.
+- `transpose() : object` - Transposes matrix and returns self.
+
+**Static Methods:**
+
+- `identity() : object` - Creates an identity matrix.
+- `lookAt(from : object, to : object, up : object) : object` - look at.
+- `orthographic(width : real, height : real, nearPlane : real, farPlane : real) : object` - Creates an orthographic projection matrix.
+- `perspective(fovY : real, aspect : real, nearPlane : real, farPlane : real) : object` - Creates a perspective projection matrix.
+- `perspectiveFov(fovY : real, width : real, height : real, nearPlane : real, farPlane : real) : object` - perspective fov.
+
+### GM3D_Mesh
+
+**Properties:**
+
+- `isSkinned : bool` - True when the mesh contains skinning data.
+- `primitiveType : int32` - Primitive type enum value used when drawing this mesh.
+- `vertexBuffer : object` - Handle object for the underlying vertex buffer resource.
+- `vertexFormat : int32` - Vertex format ID used by this mesh.
+
+**Methods:**
+
+- `getBoundingBoxMax() : object` - Gets the mesh bounding box maximum corner.
+- `getBoundingBoxMin() : object` - Gets the mesh bounding box minimum corner.
+
+### GM3D_MeshComponent
+
+**Constructor:**
+
+`new GM3D_MeshComponent(mesh : object, material : object)`
+
+**Methods:**
+
+- `getEnabled() : bool` - Gets enabled state.
+- `getMaterial() : any` - Gets material reference.
+- `getMesh() : any` - Gets mesh reference.
+- `setEnabled(enabled : bool)` - Sets enabled state.
+- `setMaterial(material : object)` - Sets material reference.
+
+### GM3D_Quaternion
+
+**Constructor:**
+
+`new GM3D_Quaternion(x? : real, y? : real, z? : real, w? : real)`
+
+**Properties:**
+
+- `w : real` - W component.
+- `x : real` - X component.
+- `y : real` - Y component.
+- `z : real` - Z component.
+
+**Methods:**
+
+- `add(rhs : object) : object` - Adds rhs component-wise to self and returns self.
+- `angleTo(rhs : object) : real` - Returns angular distance to rhs in radians.
+- `clone() : object` - Returns a new copy of self.
+- `conjugate() : object` - Conjugates self and returns self.
+- `copy(src : object) : object` - Copies src into self and returns self.
+- `dot(rhs : object) : real` - Returns dot product of self and rhs.
+- `equals(rhs : object) : bool` - Returns true if self and rhs are exactly equal component-wise.
+- `equalsEpsilon(rhs : object, epsilon? : real) : bool` - Returns true if component deltas are <= epsilon.
+- `exp() : object` - Applies quaternion exponential map to self and returns self.
+- `fromArray(source : array, offset? : int32) : object` - Loads quaternion components from an array and returns self.
+- `fromBufferAttribute(source : array, index : int32, stride? : int32) : object` - Loads quaternion components from an interleaved array and returns self.
+- `getAngle() : real` - Returns the rotation angle represented by self.
+- `getAxis() : object` - Returns the axis of rotation represented by self.
+- `identity() : object` - Sets self to the identity quaternion and returns self.
+- `invert() : object` - Inverts self and returns self.
+- `length() : real` - Returns Euclidean length of self.
+- `lengthSq() : real` - Returns squared Euclidean length of self.
+- `lerp(rhs : object, t : real) : object` - Linearly interpolates self toward rhs by t and returns self.
+- `log() : object` - Applies quaternion logarithm map to self and returns self.
+- `multiply(rhs : object) : object` - Multiplies self by rhs and returns self.
+- `multiplyQuaternions(a : object, b : object) : object` - Sets self to a * b and returns self.
+- `multiplyScalar(s : real) : object` - Multiplies all components by scalar s and returns self.
+- `nlerp(rhs : object, t : real) : object` - Performs normalized linear interpolation toward rhs and returns self.
+- `normalize() : object` - Normalizes self and returns self.
+- `normalizeSafe(epsilon? : real) : object` - Normalizes self using custom epsilon and returns self.
+- `premultiply(lhs : object) : object` - Premultiplies self by lhs and returns self.
+- `random() : object` - Sets self to a random unit quaternion and returns self.
+- `rotate(vector : object) : object` - Rotates a vector by self.
+- `rotateTowards(rhs : object, maxRadiansDelta : real) : object` - Rotates self toward rhs by up to maxRadiansDelta and returns self.
+- `set(x : real, y : real, z : real, w : real) : object` - Sets all components and returns self.
+- `setFromAxisAngle(axis : object, angleRadians : real) : object` - Sets self from axis-angle and returns self.
+- `setFromEuler(euler : object) : object` - Sets self from Euler rotation and returns self.
+- `setFromRotationMatrix(matrix : object) : object` - Sets self from a rotation matrix and returns self.
+- `setFromUnitVectors(fromDir : object, toDir : object) : object` - Sets self to the shortest rotation from one direction to another.
+- `setW(w : real)` - Sets the W component.
+- `setX(x : real)` - Sets the X component.
+- `setY(y : real)` - Sets the Y component.
+- `setZ(z : real)` - Sets the Z component.
+- `slerp(rhs : object, t : real) : object` - Spherically interpolates self toward rhs by t and returns self.
+- `slerpQuaternions(a : object, b : object, t : real) : object` - Sets self to slerp(a, b, t) and returns self.
+- `toArray(target? : array, offset? : int32) : array` - Writes components to an array and returns that array.
+- `toAxisAngle() : array` - Returns axis-angle representation of self.
+- `toEuler() : object` - Converts self to Euler angles.
+- `toJSON() : array` - Returns this quaternion as a JSON-compatible array.
+- `toMatrix() : object` - Converts self to a rotation matrix.
+
+**Static Methods:**
+
+- `fromAxisAngle(axis : object, angle : real) : object` - Creates a quaternion from axis-angle.
+- `fromEuler(x : real, y : real, z : real) : object` - Creates a quaternion from Euler angles in radians.
+- `fromLookRotation(forward : object, up : object) : object` - Creates a quaternion that looks in the forward direction using up as reference.
+- `fromMatrix(matrix : object) : object` - Creates a quaternion from a rotation matrix.
+- `fromToRotation(fromDir : object, toDir : object) : object` - Creates a quaternion representing rotation from fromDir to toDir.
+- `identity() : object` - Returns a new identity quaternion.
+- `multiplyQuaternionsFlat(dst : array, dstOffset : int32, src0 : array, srcOffset0 : int32, src1 : array, srcOffset1 : int32) : array` - Multiplies two packed quaternion arrays and writes to destination.
+- `slerpFlat(dst : array, dstOffset : int32, src0 : array, srcOffset0 : int32, src1 : array, srcOffset1 : int32, t : real) : array` - Performs spherical interpolation between two packed quaternion arrays.
+
+### GM3D_Renderer
+
+**Constructor:**
+`new GM3D_Renderer()`
+
+**Methods:**
+
+- `render(scene : object, deltaTime? : real)` - Renders the given scene using this renderer instance. `deltaTime` is elapsed time in seconds since the last render call.
+
+### GM3D_Scene
+
+**Properties:**
+
+- `animationCount : int32` - Gets current number of animation entries in the scene.
+- `materialCount : int32` - Gets current number of material slots in the scene.
+- `nodeCount : int32` - Gets current number of nodes in the scene graph.
+- `path : string` - Gets the file path this scene was loaded from, or an empty string for scenes not loaded from a file.
+
+**Methods:**
+
+- `applyAnimation(nameOrIndexOrStruct : any, time : real)` - Applies animation at a specific time.
+- `createEmpty() : any` - Creates a new empty scene.
+- `createNode(name? : string) : any` - Creates a new named node in this scene graph and returns a SceneNode wrapper.
+- `destroy()` - Releases the underlying scene graph immediately. Subsequent operations on this object will fail.
+- `freeze()` - Freezes scene state for rendering, flushing pending transform updates.
+- `getAnimation(nameOrIndex : any) : any` - Gets animation by name (string) or index (number).
+- `getAnimationNames() : array` - Gets animation names for valid scene animation references.
+- `getAnimations() : array` - Gets Animation objects for all valid scene animation references.
+- `getMaterial(nameOrIndex : any) : any` - Gets a material by name (string) or slot index (number).
+- `getMaterialNames() : array` - Gets names for all valid scene material slots.
+- `getMaterials() : array` - Gets material objects for valid scene material slots.
+- `getNode(nameOrIndex : any) : any` - Gets a node by name (string) or node slot index (number).
+- `getNodeNames() : array` - Gets names for all valid node slots.
+- `getNodes() : array` - Gets all valid node slots as SceneNode objects.
+- `hasAnimation(nameOrIndexOrStruct : any) : bool` - Tests whether an animation exists on this scene.
+- `loadGltf(path : string) : any` - Loads a glTF file from disk and returns a new Scene, or undefined on failure. Reuses a cached scene if one exists for that path.
+- `setMaterial(nameOrIndex : any, material : object)` - Replaces a scene material by name (string) or slot index (number).
+- `spawnInto(destScene : object, parentNode : any) : object` - Spawns this scene into destScene under parentNode (or the scene root when undefined), and returns the root SceneNode of the spawned hierarchy.
+- `update(deltaSeconds? : real)` - Advances animation components and scene-graph state by deltaSeconds. Defaults to 0 when omitted.
+
+### GM3D_SceneNode
+
+**Properties:**
+
+- `name : string` - Gets the node name from the owning scene graph.
+- `parent : any` - Parent node, or undefined when this node has no parent.
+
+**Methods:**
+
+- `addChild(child : object)` - Appends child under this node.
+- `addComponent(component : object)` - Adds a supported component type to this node.
+- `destroy()` - Destroys this node in the owning scene graph.
+- `getAnimationComponent() : any` - Gets one animation component, or undefined when none exist.
+- `getAnimationComponents() : array` - Gets animation-component wrappers for this node.
+- `getCameraComponent() : any` - Gets one camera component, or undefined when none exist.
+- `getChildren() : array` - Gets direct child nodes of this node as SceneNode objects.
+- `getEnvironmentVolumeComponent() : any` - Gets one environment volume component, or undefined when none exist.
+- `getLightComponent() : any` - Gets one light component, or undefined when none exist.
+- `getLocalForward() : object` - Gets local forward direction.
+- `getLocalMatrix() : object` - Gets local transform matrix.
+- `getLocalPosition() : object` - Gets local position as a Vec3.
+- `getLocalRight() : object` - Gets local right direction as a Vec3 derived from the local matrix.
+- `getLocalRotation() : object` - Gets local rotation.
+- `getLocalScale() : object` - Gets local scale.
+- `getLocalUp() : object` - Gets local up direction.
+- `getMeshComponent() : any` - Gets the first mesh component, or undefined when none exist.
+- `getMeshComponents() : array` - Gets mesh components for this node.
+- `getMeshes() : array` - Gets mesh objects from all valid mesh components attached to this node.
+- `getSkinnedMeshComponent() : any` - Gets the first skinned-mesh component, or undefined when none exist.
+- `getWorldForward() : object` - Gets world forward direction.
+- `getWorldMatrix() : object` - Gets world transform matrix.
+- `getWorldPosition() : object` - Gets world position as a Vec3 extracted from the translation column of the world matrix.
+- `getWorldRight() : object` - Gets world right direction.
+- `getWorldRotation() : object` - Gets world rotation derived from world matrix quaternion cast.
+- `getWorldScale() : object` - Gets world scale derived from world matrix basis vector lengths.
+- `getWorldUp() : object` - Gets world up direction.
+- `removeAllComponents()` - Removes all components from this node.
+- `removeComponent(component : object)` - Removes the given attached component instance from this node when found.
+- `removeFromParent()` - Removes this node from its current parent.
+- `setLocalMatrix(matrix : object)` - Sets local transform matrix.
+- `setLocalPosition(position : object)` - Sets local position.
+- `setLocalRotation(rotation : object)` - Sets local rotation.
+- `setLocalScale(scale : object)` - Sets local scale.
+
+### GM3D_Shader
+
+**Static Methods:**
+
+- `getGlobalFloat(name : string) : real` - Gets a global shader float uniform by name.
+- `getGlobalFloatArray(name : string) : array` - Gets a global shader float-array uniform by name.
+- `getGlobalInt(name : string) : int32` - Gets a global shader int uniform by name.
+- `getGlobalIntArray(name : string) : array` - Gets a global shader int-array uniform by name.
+- `getGlobalTexture(name : string) : int32` - Gets a global shader texture binding by name.
+- `setGlobalFloat(name : string, value : real)` - Sets a global shader float uniform by name.
+- `setGlobalFloatArray(name : string, values : array)` - Sets a global shader float-array uniform by name.
+- `setGlobalInt(name : string, value : int32)` - Sets a global shader int uniform by name.
+- `setGlobalIntArray(name : string, values : array)` - Sets a global shader int-array uniform by name.
+- `setGlobalTexture(name : string, texture : any)` - Sets a global shader texture binding by name.
+
+### GM3D_SkinnedMeshComponent
+
+**Constructor:**
+
+`new GM3D_SkinnedMeshComponent(mesh : object, material : object)`
+
+**Properties:**
+
+- `jointCount : int32` - Gets number of joints referenced by this skinned component.
+
+**Methods:**
+
+- `getEnabled() : bool` - Gets enabled state.
+- `getMaterial() : any` - Gets material reference.
+- `getMesh() : any` - Gets mesh reference.
+- `setEnabled(enabled : bool)` - Sets enabled state.
+- `setMaterial(material : object)` - Sets material reference.
+
+### GM3D_Texture
+
+**Static Methods:**
+
+- `getFilter(texture : int32) : bool` - Gets whether linear filtering is enabled for the texture sampler.
+- `getMaxAniso(texture : int32) : int32` - Gets the sampler maximum anisotropy value.
+- `getMaxMip(texture : int32) : real` - Gets the sampler maximum mip level.
+- `getMinMip(texture : int32) : real` - Gets the sampler minimum mip level.
+- `getMipBias(texture : int32) : real` - Gets the sampler mip bias.
+- `getMipEnable(texture : int32) : int32` - Gets the sampler mip-enable enum value.
+- `getMipFilter(texture : int32) : int32` - Gets the sampler min-filter enum value used for mip filtering.
+- `getRepeat(texture : int32) : bool` - Gets whether texture wrap/repeat mode is enabled.
+- `setFilter(texture : int32, linear : bool)` - Sets linear or point filtering for the texture sampler.
+- `setMaxAniso(texture : int32, maxAniso : int32)` - Sets the sampler maximum anisotropy value.
+- `setMaxMip(texture : int32, maxMip : real)` - Sets the sampler maximum mip level.
+- `setMinMip(texture : int32, minMip : real)` - Sets the sampler minimum mip level.
+- `setMipBias(texture : int32, mipBias : real)` - Sets the sampler mip bias.
+- `setMipEnable(texture : int32, mipEnable : int32)` - Sets the sampler mip-enable enum value.
+- `setMipFilter(texture : int32, mipFilter : int32)` - Sets the sampler min-filter enum used for mip filtering.
+- `setRepeat(texture : int32, repeat : bool)` - Sets texture wrap/repeat mode for U and V addressing.
+
+### GM3D_Vec2
+
+**Constructor:**
+
+`new GM3D_Vec2(x? : real, y? : real)`
+
+**Properties:**
+
+- `x : real` - X component.
+- `y : real` - Y component.
+
+**Methods:**
+
+- `abs() : object` - Returns a new vector with absolute-valued components.
+- `add(rhs : object) : object` - Adds rhs component-wise to self and returns self.
+- `addScalar(s : real) : object` - Adds scalar s to both components of self and returns self.
+- `addScaledVector(rhs : object, s : real) : object` - Adds rhs * s to self and returns self.
+- `addVectors(a : object, b : object) : object` - Sets self to a + b and returns self.
+- `angle() : real` - Returns the polar angle of self in radians in the [0, 2*pi) range.
+- `angleTo(rhs : object) : real` - Returns the angle in radians between self and rhs.
+- `applyMatrix3(matrix3 : object) : object` - Applies a 3x3 affine transform to self and returns self.
+- `ceil() : object` - Applies component-wise ceil to self and returns self.
+- `clamp(minV : object, maxV : object) : object` - Clamps self component-wise between minV and maxV and returns self.
+- `clampLength(minLen : real, maxLen : real) : object` - Clamps vector length to [minLen, maxLen] and returns self.
+- `clampScalar(minVal : real, maxVal : real) : object` - Clamps each self component to [minVal, maxVal] and returns self.
+- `clone() : object` - Returns a new copy of self.
+- `copy(src : object) : object` - Copies src into self and returns self.
+- `cross(rhs : object) : real` - Returns the 2D scalar cross product (x1*y2 - y1*x2).
+- `distanceTo(rhs : object) : real` - Returns Euclidean distance from self to rhs.
+- `distanceToSquared(rhs : object) : real` - Returns squared Euclidean distance from self to rhs.
+- `divide(rhs : object) : object` - Divides self by rhs component-wise and returns self.
+- `divideScalar(s : real) : object` - Divides self by scalar s and returns self.
+- `dot(rhs : object) : real` - Returns the dot product of self and rhs.
+- `equals(rhs : object) : bool` - Returns true if self and rhs are exactly equal component-wise.
+- `equalsEpsilon(rhs : object, epsilon? : real) : bool` - Returns true if absolute per-component delta is <= epsilon.
+- `floor() : object` - Applies component-wise floor to self and returns self.
+- `frac() : object` - Returns a new vector containing the fractional part of each component.
+- `fromArray(source : array, offset? : int32) : object` - Loads self from source[offset], source[offset + 1] and returns self.
+- `fromBufferAttribute(source : array, index : int32, stride? : int32) : object` - Loads self from interleaved source at index * stride and returns self.
+- `getComponent(index : int32) : real` - Gets one component by index (0 = x, 1 = y).
+- `isFinite() : bool` - Returns true if both components are finite numbers.
+- `length() : real` - Returns Euclidean length of self.
+- `lengthSq() : real` - Returns squared Euclidean length of self.
+- `lerp(rhs : object, t : real) : object` - Linearly interpolates self toward rhs by t and returns self.
+- `lerpVectors(a : object, b : object, t : real) : object` - Sets self to lerp(a, b, t) and returns self.
+- `manhattanDistanceTo(rhs : object) : real` - Returns Manhattan distance from self to rhs.
+- `manhattanLength() : real` - Returns Manhattan length of self.
+- `max(rhs : object) : object` - Sets self to component-wise max(self, rhs) and returns self.
+- `maxComponent() : real` - Returns the larger of x and y.
+- `min(rhs : object) : object` - Sets self to component-wise min(self, rhs) and returns self.
+- `minComponent() : real` - Returns the smaller of x and y.
+- `multiply(rhs : object) : object` - Multiplies self by rhs component-wise and returns self.
+- `multiplyScalar(s : real) : object` - Multiplies both components of self by scalar s and returns self.
+- `negate() : object` - Negates self and returns self.
+- `normalize() : object` - Normalizes self and returns self.
+- `normalizeSafe(epsilon? : real) : object` - Normalizes self using custom epsilon and returns self.
+- `projectOnVector(rhs : object) : object` - Returns a new projection of self onto rhs.
+- `random() : object` - Sets self to random components in [0, 1] and returns self.
+- `reflect(normal : object) : object` - Reflects self around normal and returns self.
+- `refract(normal : object, eta : real) : object` - Refracts self by normal and eta and returns self.
+- `rotateAround(center : object, angleRadians : real) : object` - Rotates self around center by angleRadians and returns self.
+- `round() : object` - Applies component-wise round to self and returns self.
+- `roundToZero() : object` - Rounds each component toward zero and returns self.
+- `set(x : real, y : real) : object` - Sets both components and returns self.
+- `setComponent(index : int32, value : real) : object` - Sets one component by index (0 = x, 1 = y) and returns self.
+- `setLength(length : real) : object` - Normalizes then scales to the requested length, and returns self.
+- `setScalar(s : real) : object` - Sets both components to the same scalar and returns self.
+- `setX(x : real)` - Sets the X component.
+- `setY(y : real)` - Sets the Y component.
+- `sub(rhs : object) : object` - Subtracts rhs from self component-wise and returns self.
+- `subScalar(s : real) : object` - Subtracts scalar s from both components and returns self.
+- `subVectors(a : object, b : object) : object` - Sets self to a - b and returns self.
+- `toArray(target? : array, offset? : int32) : array` - Writes self to array as [x, y] at offset and returns that array.
+
+**Static Methods:**
+
+- `one() : object` - Returns a new (1, 1) vector.
+- `right() : object` - Returns a new +X unit vector (1, 0).
+- `up() : object` - Returns a new +Y unit vector (0, 1).
+- `zero() : object` - Returns a new (0, 0) vector.
+
+### GM3D_Vec3
+
+**Constructor:**
+
+`new GM3D_Vec3(x? : real, y? : real, z? : real)`
+
+**Properties:**
+
+- `x : real` - X component.
+- `y : real` - Y component.
+- `z : real` - Z component.
+
+**Methods:**
+
+- `abs() : object` - Returns a vector with absolute-valued components.
+- `add(rhs : object) : object` - Adds rhs component-wise and returns self.
+- `addScalar(s : real) : object` - Adds scalar s to all components and returns self.
+- `addScaledVector(rhs : object, s : real) : object` - Adds rhs scaled by s and returns self.
+- `addVectors(a : object, b : object) : object` - Sets this vector to a + b and returns self.
+- `angleTo(rhs : object) : real` - Returns angle in radians between this vector and rhs.
+- `applyAxisAngle(axis : object, angleRadians : real) : object` - Rotates this vector around axis by angleRadians and returns self.
+- `applyEuler(euler : object) : object` - Applies an Euler rotation and returns self.
+- `applyMatrix3(matrix3 : object) : object` - Applies a 3x3 transform and returns self.
+- `applyMatrix4(matrix : object) : object` - Applies a 4x4 transform and returns self.
+- `applyNormalMatrix(matrix3 : object) : object` - Applies a normal matrix and returns self.
+- `applyQuaternion(quaternion : object) : object` - Applies a quaternion rotation and returns self.
+- `barycentric(b : object, c : object, u : real, v : real) : object` - Computes barycentric interpolation using this vector, b, c, u, and v.
+- `ceil() : object` - Applies component-wise ceil and returns self.
+- `clamp(minV : object, maxV : object) : object` - Clamps each component between minV and maxV and returns self.
+- `clampLength(minLen : real, maxLen : real) : object` - Clamps vector length to [minLen, maxLen] and returns self.
+- `clampScalar(minVal : real, maxVal : real) : object` - Clamps each component to [minVal, maxVal] and returns self.
+- `clone() : object` - Returns a copy of this vector.
+- `copy(src : object) : object` - Copies src into this vector and returns self.
+- `cross(rhs : object) : object` - Sets this vector to this x rhs and returns self.
+- `crossVectors(a : object, b : object) : object` - Sets this vector to cross product a x b and returns self.
+- `distanceTo(rhs : object) : real` - Returns Euclidean distance to rhs.
+- `distanceToSquared(rhs : object) : real` - Returns squared Euclidean distance to rhs.
+- `divide(rhs : object) : object` - Divides this vector component-wise by rhs and returns self.
+- `divideScalar(s : real) : object` - Divides this vector by scalar s and returns self.
+- `dot(rhs : object) : real` - Returns dot product with rhs.
+- `equals(rhs : object) : bool` - Returns true if this vector equals rhs exactly.
+- `equalsEpsilon(rhs : object, epsilon? : real) : bool` - Returns true if this vector equals rhs within epsilon.
+- `floor() : object` - Applies component-wise floor and returns self.
+- `frac() : object` - Keeps only fractional component parts and returns self.
+- `fromArray(source : array, offset? : int32) : object` - Loads components from source array and returns self.
+- `fromBufferAttribute(source : array, index : int32, stride? : int32) : object` - Loads components from interleaved array data and returns self.
+- `getComponent(index : int32) : real` - Gets one component by index (0 = x, 1 = y, 2 = z).
+- `isFinite() : bool` - Returns true if all components are finite.
+- `length() : real` - Returns Euclidean length.
+- `lengthSq() : real` - Returns squared Euclidean length.
+- `lerp(rhs : object, t : real) : object` - Linearly interpolates toward rhs by t and returns self.
+- `lerpVectors(a : object, b : object, t : real) : object` - Sets this vector to lerp(a, b, t) and returns self.
+- `manhattanDistanceTo(rhs : object) : real` - Returns Manhattan distance to rhs.
+- `manhattanLength() : real` - Returns Manhattan length.
+- `max(rhs : object) : object` - Sets this vector to component-wise max(this, rhs) and returns self.
+- `maxComponent() : real` - Returns largest component value.
+- `min(rhs : object) : object` - Sets this vector to component-wise min(this, rhs) and returns self.
+- `minComponent() : real` - Returns smallest component value.
+- `multiply(rhs : object) : object` - Multiplies this vector component-wise by rhs and returns self.
+- `multiplyScalar(s : real) : object` - Multiplies all components by scalar s and returns self.
+- `multiplyVectors(a : object, b : object) : object` - Sets this vector to component-wise product a * b and returns self.
+- `negate() : object` - Negates this vector and returns self.
+- `normalize() : object` - Normalizes this vector and returns self.
+- `normalizeSafe(epsilon? : real) : object` - Normalizes with epsilon protection and returns self.
+- `orthonormalize(reference : object) : object` - Orthonormalizes this vector against a reference and returns self.
+- `project(matrix : object) : object` - Projects this vector by matrix and returns self.
+- `projectOnPlane(normal : object) : object` - Removes normal component by projecting onto plane and returns self.
+- `projectOnVector(rhs : object) : object` - Projects this vector onto rhs and returns self.
+- `random() : object` - Sets each component to a random value in [0, 1] and returns self.
+- `randomDirection() : object` - Sets this vector to a random unit direction and returns self.
+- `reflect(normal : object) : object` - Reflects this vector around normal and returns self.
+- `refract(normal : object, eta : real) : object` - Refracts this vector by normal and eta and returns self.
+- `reject(rhs : object) : object` - Rejects rhs component from this vector and returns self.
+- `round() : object` - Applies component-wise round and returns self.
+- `roundToZero() : object` - Rounds each component toward zero and returns self.
+- `set(x : real, y : real, z : real) : object` - Sets all components and returns self.
+- `setComponent(index : int32, value : real) : object` - Sets one component by index (0 = x, 1 = y, 2 = z) and returns self.
+- `setFromCylindrical(cylindrical : array) : object` - Sets components from cylindrical data in an array and returns self.
+- `setFromCylindricalCoords(radius : real, thetaRadians : real, y : real) : object` - Sets components from cylindrical coordinates and returns self.
+- `setFromEuler(euler : object) : object` - Sets components from Euler angles and returns self.
+- `setFromMatrix3Column(matrix3 : object, index : int32) : object` - Sets this vector from a 3x3 matrix column and returns self.
+- `setFromMatrixColumn(matrix : object, index : int32) : object` - Sets this vector from a matrix column and returns self.
+- `setFromMatrixPosition(matrix : object) : object` - Sets this vector from a transform matrix position and returns self.
+- `setFromMatrixScale(matrix : object) : object` - Sets this vector from a transform matrix scale and returns self.
+- `setFromSpherical(spherical : array) : object` - Sets components from spherical data in an array and returns self.
+- `setFromSphericalCoords(radius : real, phiRadians : real, thetaRadians : real) : object` - Sets components from spherical coordinates and returns self.
+- `setLength(length : real) : object` - Normalizes then scales to the requested length and returns self.
+- `setScalar(s : real) : object` - Sets all components to the same scalar and returns self.
+- `setX(x : real)` - Sets the X component.
+- `setY(y : real)` - Sets the Y component.
+- `setZ(z : real)` - Sets the Z component.
+- `sub(rhs : object) : object` - Subtracts rhs component-wise and returns self.
+- `subScalar(s : real) : object` - Subtracts scalar s from all components and returns self.
+- `subVectors(a : object, b : object) : object` - Sets this vector to a - b and returns self.
+- `toArray(target? : array, offset? : int32) : array` - Writes components to array at offset and returns that array.
+- `transformDirection(matrix : object) : object` - Transforms direction by matrix and returns self.
+- `unproject(matrix : object) : object` - Unprojects this vector by matrix and returns self.
+
+**Static Methods:**
+
+- `forward() : object` - Returns the canonical forward unit vector.
+- `one() : object` - Returns a one vector.
+- `right() : object` - Returns the canonical right unit vector.
+- `up() : object` - Returns the canonical up unit vector.
+- `zero() : object` - Returns a zero vector.
+
+### GM3D_Vec4
+
+**Constructor:**
+
+`new GM3D_Vec4(x? : real, y? : real, z? : real, w? : real)`
+
+**Properties:**
+
+- `w : real` - W component.
+- `x : real` - X component.
+- `y : real` - Y component.
+- `z : real` - Z component.
+
+**Methods:**
+
+- `abs() : object` - Applies component-wise absolute value to self and returns self.
+- `add(rhs : object) : object` - Adds rhs component-wise to self and returns self.
+- `addScalar(s : real) : object` - Adds scalar s to all components and returns self.
+- `addScaledVector(rhs : object, s : real) : object` - Adds rhs * s to self and returns self.
+- `addVectors(a : object, b : object) : object` - Sets self to a + b and returns self.
+- `applyMatrix4(matrix : object) : object` - Applies a 4x4 transform to self and returns self.
+- `ceil() : object` - Applies component-wise ceil to self and returns self.
+- `clamp(minV : object, maxV : object) : object` - Clamps self component-wise between minV and maxV and returns self.
+- `clampLength(minLen : real, maxLen : real) : object` - Clamps vector length to [minLen, maxLen] and returns self.
+- `clampScalar(minVal : real, maxVal : real) : object` - Clamps each self component to [minVal, maxVal] and returns self.
+- `clone() : object` - Returns a new copy of self.
+- `copy(src : object) : object` - Copies src into self and returns self.
+- `distanceTo(rhs : object) : real` - Returns Euclidean distance from self to rhs.
+- `distanceToSquared(rhs : object) : real` - Returns squared Euclidean distance from self to rhs.
+- `divide(rhs : object) : object` - Divides self by rhs component-wise and returns self.
+- `divideScalar(s : real) : object` - Divides self by scalar s and returns self.
+- `dot(rhs : object) : real` - Returns the dot product of self and rhs.
+- `equals(rhs : object) : bool` - Returns true if self and rhs are exactly equal component-wise.
+- `equalsEpsilon(rhs : object, epsilon? : real) : bool` - Returns true if absolute per-component delta is <= epsilon.
+- `floor() : object` - Applies component-wise floor to self and returns self.
+- `frac() : object` - Keeps only fractional component parts and returns self.
+- `fromArray(source : array, offset? : int32) : object` - Loads self from source[offset..offset+3] and returns self.
+- `fromBufferAttribute(source : array, index : int32, stride? : int32) : object` - Loads self from interleaved source at index * stride and returns self.
+- `getComponent(index : int32) : real` - Gets one component by index (0 = x, 1 = y, 2 = z, 3 = w).
+- `isFinite() : bool` - Returns true if all components are finite numbers.
+- `length() : real` - Returns Euclidean length of self.
+- `lengthSq() : real` - Returns squared Euclidean length of self.
+- `lerp(rhs : object, t : real) : object` - Linearly interpolates self toward rhs by t and returns self.
+- `lerpVectors(a : object, b : object, t : real) : object` - Sets self to lerp(a, b, t) and returns self.
+- `manhattanLength() : real` - Returns Manhattan length of self.
+- `max(rhs : object) : object` - Sets self to component-wise max(self, rhs) and returns self.
+- `maxComponent() : real` - Returns the largest component value.
+- `min(rhs : object) : object` - Sets self to component-wise min(self, rhs) and returns self.
+- `minComponent() : real` - Returns the smallest component value.
+- `multiply(rhs : object) : object` - Multiplies self by rhs component-wise and returns self.
+- `multiplyScalar(s : real) : object` - Multiplies all components of self by scalar s and returns self.
+- `negate() : object` - Negates self and returns self.
+- `normalize() : object` - Normalizes self and returns self.
+- `normalizeSafe(epsilon? : real) : object` - Normalizes self using custom epsilon and returns self.
+- `random() : object` - Sets each component to a random value in [0, 1] and returns self.
+- `round() : object` - Applies component-wise round to self and returns self.
+- `roundToZero() : object` - Rounds each component toward zero and returns self.
+- `set(x : real, y : real, z : real, w : real) : object` - Sets all components and returns self.
+- `setAxisAngleFromQuaternion(quaternion : object) : object` - Sets self to axis-angle representation extracted from quaternion and returns self.
+- `setAxisAngleFromRotationMatrix(matrix : object) : object` - Sets self to axis-angle representation extracted from rotation matrix and returns self.
+- `setComponent(index : int32, value : real) : object` - Sets one component by index (0 = x, 1 = y, 2 = z, 3 = w) and returns self.
+- `setFromMatrixPosition(matrix : object) : object` - Sets self from matrix translation column (m[3]) and returns self.
+- `setLength(length : real) : object` - Normalizes then scales to the requested length and returns self.
+- `setScalar(s : real) : object` - Sets all components to the same scalar and returns self.
+- `setW(w : real)` - Sets the W component.
+- `setX(x : real)` - Sets the X component.
+- `setY(y : real)` - Sets the Y component.
+- `setZ(z : real)` - Sets the Z component.
+- `sub(rhs : object) : object` - Subtracts rhs from self component-wise and returns self.
+- `subScalar(s : real) : object` - Subtracts scalar s from all components and returns self.
+- `subVectors(a : object, b : object) : object` - Sets self to a - b and returns self.
+- `toArray(target? : array, offset? : int32) : array` - Writes self to array as [x, y, z, w] at offset and returns that array.
+- `toVec3() : object` - Returns a new Vec3 containing self.xyz.
+
+**Static Methods:**
+
+- `one() : object` - Returns a new (1, 1, 1, 1) vector.
+- `zero() : object` - Returns a new (0, 0, 0, 0) vector.
+
+## Enums
+
+### GM3D_ECameraProjection
+
+- `Perspective = 0` - Uses perspective projection.
+- `Orthographic = 1` - Uses orthographic projection.
+
+### GM3D_ECameraRenderSizeMode
+
+- `Auto = 0` - Automatically sizes render target from camera settings.
+- `Fixed = 1` - Uses explicitly configured render dimensions.
+
+### GM3D_ECameraTarget
+
+- `Screen = 0` - Renders directly to the screen.
+- `Texture = 1` - Renders to the configured render texture/surface.
+
+### GM3D_ELightType
+
+- `Directional = 0` - Infinite directional light with parallel rays.
+- `Point = 1` - Omnidirectional point light from a position.
+- `Spot = 2` - Cone-shaped spotlight.

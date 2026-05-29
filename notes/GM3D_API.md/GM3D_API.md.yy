@@ -1,0 +1,11 @@
+{
+  "$GMNotes":"v1",
+  "%Name":"GM3D_API.md",
+  "name":"GM3D_API.md",
+  "parent":{
+    "name":"Notes",
+    "path":"folders/Notes.yy",
+  },
+  "resourceType":"GMNotes",
+  "resourceVersion":"2.0",
+}
