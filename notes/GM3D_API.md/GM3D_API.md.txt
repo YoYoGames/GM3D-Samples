@@ -26,14 +26,14 @@ change in future!
 **Methods:**
 
 - `getEnabled() : bool` - Gets enabled state.
-- `getSpeed() : real` - Gets playback speed.
-- `getTime() : real` - Gets current animation time.
+- `getSpeed() : real` - Gets playback speed multiplier (1.0 = authored speed).
+- `getTime() : real` - Gets current animation time in seconds.
 - `pause()` - Pauses playback (sets playing=false).
 - `play(animation : any, loop : bool)` - Starts playback.
 - `resume()` - Resumes playback (sets playing=true).
 - `setEnabled(enabled : bool)` - Sets enabled state.
-- `setSpeed(speed : real)` - Sets playback speed.
-- `setTime(time : real)` - Sets current animation time.
+- `setSpeed(speed : real)` - Sets playback speed multiplier (1.0 = authored speed).
+- `setTime(time : real)` - Sets current animation time in seconds.
 
 ### GM3D_CameraComponent
 
@@ -51,32 +51,32 @@ change in future!
 - `getAlpha() : real` - Gets camera alpha.
 - `getAspectRatio() : real` - Gets aspect ratio.
 - `getEnabled() : bool` - Gets enabled state.
-- `getFar() : real` - Gets far plane distance.
+- `getFar() : real` - Gets far clipping-plane distance in world units (`0` means infinite in perspective mode).
 - `getFovY() : real` - Gets vertical field-of-view in radians.
-- `getNear() : real` - Gets near plane distance.
+- `getNear() : real` - Gets near clipping-plane distance in world units.
 - `getOrder() : real` - Gets camera render order.
-- `getOrthoHeight() : real` - Gets orthographic height.
-- `getOrthoWidth() : real` - Gets orthographic width.
+- `getOrthoHeight() : real` - Gets orthographic view height in world units.
+- `getOrthoWidth() : real` - Gets orthographic view width in world units.
 - `getProjection() : real` - Gets projection enum value.
-- `getRenderHeight() : int32` - Gets render height.
+- `getRenderHeight() : int32` - Gets fixed render-target height in pixels.
 - `getRenderSizeMode() : real` - Gets render size mode enum value.
-- `getRenderWidth() : int32` - Gets render width.
-- `getScreenRect() : array` - Gets screen rectangle as [x, y, width, height].
+- `getRenderWidth() : int32` - Gets fixed render-target width in pixels.
+- `getScreenRect() : array` - Gets viewport rectangle as normalized `[x, y, width, height]` in screen space.
 - `getTarget() : real` - Gets render target enum value.
 - `setAlpha(alpha : real)` - Sets camera alpha clamped to [0, 1].
 - `setAspectRatio(aspectRatio : real)` - Sets aspect ratio.
 - `setEnabled(enabled : bool)` - Sets enabled state.
-- `setFar(farValue : real)` - Sets far plane distance.
+- `setFar(farValue : real)` - Sets far clipping-plane distance in world units (`0` means infinite in perspective mode).
 - `setFovY(fovYRadians : real)` - Sets vertical field-of-view in radians.
-- `setNear(nearValue : real)` - Sets near plane distance.
+- `setNear(nearValue : real)` - Sets near clipping-plane distance in world units.
 - `setOrder(order : real)` - Sets camera render order.
-- `setOrthoHeight(height : real)` - Sets orthographic height.
-- `setOrthoWidth(width : real)` - Sets orthographic width.
+- `setOrthoHeight(height : real)` - Sets orthographic view height in world units.
+- `setOrthoWidth(width : real)` - Sets orthographic view width in world units.
 - `setProjection(projection : real)` - Sets projection enum value.
-- `setRenderHeight(height : int32)` - Sets render height.
+- `setRenderHeight(height : int32)` - Sets fixed render-target height in pixels.
 - `setRenderSizeMode(mode : real)` - Sets render size mode enum value.
-- `setRenderWidth(width : int32)` - Sets render width.
-- `setScreenRect(rect : array)` - Sets screen rectangle from [x, y, width, height].
+- `setRenderWidth(width : int32)` - Sets fixed render-target width in pixels.
+- `setScreenRect(rect : array)` - Sets normalized viewport rectangle from `[x, y, width, height]`.
 - `setTarget(target : real)` - Sets render target enum value.
 
 ### GM3D_DualQuaternion
@@ -144,11 +144,11 @@ change in future!
 - `clone() : object` - Clones this object.
 - `copy(src : object) : object` - Copies source Euler and returns self.
 - `equals(rhs : object) : bool` - Compares Euler values for exact equality.
-- `set(x : real, y : real, z : real, order? : string) : object` - Sets Euler components and returns self.
+- `set(x : real, y : real, z : real, order? : string) : object` - Sets Euler components in radians and returns self.
 - `setOrder(order : string)` - Sets order.
-- `setX(x : real)` - Sets x.
-- `setY(y : real)` - Sets y.
-- `setZ(z : real)` - Sets z.
+- `setX(x : real)` - Sets x in radians.
+- `setY(y : real)` - Sets y in radians.
+- `setZ(z : real)` - Sets z in radians.
 
 ### GM3D_EnvironmentVolumeComponent
 
@@ -162,16 +162,16 @@ change in future!
 - `getEnabled() : bool` - Gets enabled state.
 - `getFogColor() : int32` - Gets fog color as packed integer (`0x00BBGGRR`).
 - `getFogEnabled() : bool` - Gets whether fog override is enabled.
-- `getFogEnd() : real` - Gets the fog end distance.
-- `getFogStart() : real` - Gets the fog start distance.
-- `getSize() : object` - Gets the AABB size (width, height, depth) as a Vec3.
+- `getFogEnd() : real` - Gets the fog end distance in world units.
+- `getFogStart() : real` - Gets the fog start distance in world units.
+- `getSize() : object` - Gets the AABB size (width, height, depth) in world units as a Vec3.
 - `setAmbientColor(color : int32)` - Sets ambient light color from packed integer (`0x00BBGGRR`).
 - `setEnabled(enabled : bool)` - Sets enabled state.
 - `setFogColor(color : int32)` - Sets fog color from packed integer (`0x00BBGGRR`).
 - `setFogEnabled(enabled : bool)` - Sets whether fog override is enabled.
-- `setFogEnd(end : real)` - Sets the fog end distance.
-- `setFogStart(start : real)` - Sets the fog start distance.
-- `setSize(x : real, y : real, z : real)` - Sets the AABB size (width, height, depth). The volume is centered on the node's world-space position.
+- `setFogEnd(end : real)` - Sets the fog end distance in world units.
+- `setFogStart(start : real)` - Sets the fog start distance in world units.
+- `setSize(x : real, y : real, z : real)` - Sets AABB size (width, height, depth) in world units. The volume is centered on the node's world-space position.
 
 ### GM3D_LightComponent
 
@@ -184,16 +184,16 @@ change in future!
 - `getColor() : int32` - Gets light color as packed integer (`0x00BBGGRR`).
 - `getEnabled() : bool` - Gets enabled state.
 - `getInnerConeAngle() : real` - Gets inner cone angle in radians.
-- `getIntensity() : real` - Gets intensity.
+- `getIntensity() : real` - Gets unitless light-intensity multiplier.
 - `getOuterConeAngle() : real` - Gets outer cone angle in radians.
-- `getRange() : real` - Gets range.
+- `getRange() : real` - Gets light range in world units (`0` means infinite).
 - `getType() : real` - Gets light type enum value.
 - `setColor(color : int32)` - Sets light color from packed integer (`0x00BBGGRR`).
 - `setEnabled(enabled : bool)` - Sets enabled state.
 - `setInnerConeAngle(angleRadians : real)` - Sets inner cone angle in radians.
-- `setIntensity(intensity : real)` - Sets intensity clamped to >= 0.
+- `setIntensity(intensity : real)` - Sets unitless light-intensity multiplier, clamped to `>= 0`.
 - `setOuterConeAngle(angleRadians : real)` - Sets outer cone angle in radians.
-- `setRange(range : real)` - Sets range clamped to >= 0.
+- `setRange(range : real)` - Sets light range in world units, clamped to `>= 0` (`0` means infinite).
 - `setType(type : real)` - Sets light type enum value.
 
 ### GM3D_Material
@@ -209,9 +209,9 @@ change in future!
 - `getAlphaTestEnable() : bool` - Gets alpha-test enable flag.
 - `getAlphaTestRef() : int32` - Gets alpha-test reference value.
 - `getBlendEnable() : bool` - Gets alpha blend enable flag.
-- `getBlendEquation() : int32` - Gets blend equation for color in legacy equation numbering.
-- `getBlendEquationSepAlpha() : array` - Gets [equation, alphaEquation] in legacy equation numbering.
-- `getBlendMode() : int32` - Gets blend mode in legacy packed form.
+- `getBlendEquation() : int32` - Gets blend equation for color using the packed equation IDs used by the blend-mode API.
+- `getBlendEquationSepAlpha() : array` - Gets [equation, alphaEquation] using the packed equation IDs used by the blend-mode API.
+- `getBlendMode() : int32` - Gets blend mode in packed mode form.
 - `getBlendModeDest() : int32` - Gets destination blend factor (color).
 - `getBlendModeDestAlpha() : int32` - Gets destination blend factor (alpha).
 - `getBlendModeExt() : array` - Gets [src, dest] blend factors.
@@ -245,7 +245,7 @@ change in future!
 - `setBlendEnable(enable : bool)` - Enables or disables alpha blending.
 - `setBlendEquation(equation : int32)` - Sets blend equation for color path.
 - `setBlendEquationSepAlpha(equation : int32, alphaEquation : int32)` - Sets [equation, alphaEquation].
-- `setBlendMode(blendMode : int32)` - Sets blend mode using legacy packed mode ID.
+- `setBlendMode(blendMode : int32)` - Sets blend mode using packed mode ID.
 - `setBlendModeExt(srcBlendMode : int32, destBlendMode : int32)` - Sets [src, dest] blend factors.
 - `setBlendModeExtSepAlpha(srcBlendMode : int32, destBlendMode : int32, srcAlphaBlendMode : int32, destAlphaBlendMode : int32)` - Sets [src, dest, srcAlpha, destAlpha] blend factors.
 - `setColorWriteEnable(red : bool, green : bool, blue : bool, alpha : bool)` - Sets color-write enable flags.
@@ -422,8 +422,8 @@ change in future!
 - `identity() : object` - Creates an identity matrix.
 - `lookAt(from : object, to : object, up : object) : object` - look at.
 - `orthographic(width : real, height : real, nearPlane : real, farPlane : real) : object` - Creates an orthographic projection matrix.
-- `perspective(fovY : real, aspect : real, nearPlane : real, farPlane : real) : object` - Creates a perspective projection matrix.
-- `perspectiveFov(fovY : real, width : real, height : real, nearPlane : real, farPlane : real) : object` - perspective fov.
+- `perspective(fovY : real, aspect : real, nearPlane : real, farPlane : real) : object` - Creates a perspective projection matrix. `fovY` is in radians.
+- `perspectiveFov(fovY : real, width : real, height : real, nearPlane : real, farPlane : real) : object` - Creates a perspective projection matrix from vertical field-of-view and viewport size. `fovY` is in radians.
 
 ### GM3D_Mesh
 
@@ -479,7 +479,7 @@ change in future!
 - `exp() : object` - Applies quaternion exponential map to self and returns self.
 - `fromArray(source : array, offset? : int32) : object` - Loads quaternion components from an array and returns self.
 - `fromBufferAttribute(source : array, index : int32, stride? : int32) : object` - Loads quaternion components from an interleaved array and returns self.
-- `getAngle() : real` - Returns the rotation angle represented by self.
+- `getAngle() : real` - Returns the rotation angle represented by self, in radians.
 - `getAxis() : object` - Returns the axis of rotation represented by self.
 - `identity() : object` - Sets self to the identity quaternion and returns self.
 - `invert() : object` - Inverts self and returns self.
@@ -509,14 +509,14 @@ change in future!
 - `slerp(rhs : object, t : real) : object` - Spherically interpolates self toward rhs by t and returns self.
 - `slerpQuaternions(a : object, b : object, t : real) : object` - Sets self to slerp(a, b, t) and returns self.
 - `toArray(target? : array, offset? : int32) : array` - Writes components to an array and returns that array.
-- `toAxisAngle() : array` - Returns axis-angle representation of self.
+- `toAxisAngle() : array` - Returns axis-angle representation of self as `[axis : GM3D_Vec3, angleRadians : real]`.
 - `toEuler() : object` - Converts self to Euler angles.
 - `toJSON() : array` - Returns this quaternion as a JSON-compatible array.
 - `toMatrix() : object` - Converts self to a rotation matrix.
 
 **Static Methods:**
 
-- `fromAxisAngle(axis : object, angle : real) : object` - Creates a quaternion from axis-angle.
+- `fromAxisAngle(axis : object, angle : real) : object` - Creates a quaternion from axis-angle, where `angle` is in radians.
 - `fromEuler(x : real, y : real, z : real) : object` - Creates a quaternion from Euler angles in radians.
 - `fromLookRotation(forward : object, up : object) : object` - Creates a quaternion that looks in the forward direction using up as reference.
 - `fromMatrix(matrix : object) : object` - Creates a quaternion from a rotation matrix.
@@ -545,7 +545,7 @@ change in future!
 
 **Methods:**
 
-- `applyAnimation(nameOrIndexOrStruct : any, time : real)` - Applies animation at a specific time.
+- `applyAnimation(nameOrIndexOrStruct : any, time : real)` - Applies animation at a specific time in seconds.
 - `createEmpty() : any` - Creates a new empty scene.
 - `createNode(name? : string) : any` - Creates a new named node in this scene graph and returns a SceneNode wrapper.
 - `destroy()` - Releases the underlying scene graph immediately. Subsequent operations on this object will fail.
@@ -585,29 +585,28 @@ change in future!
 - `getLightComponent() : any` - Gets one light component, or undefined when none exist.
 - `getLocalForward() : object` - Gets local forward direction.
 - `getLocalMatrix() : object` - Gets local transform matrix.
-- `getLocalPosition() : object` - Gets local position as a Vec3.
+- `getLocalPosition() : object` - Gets local position in world units as a Vec3.
 - `getLocalRight() : object` - Gets local right direction as a Vec3 derived from the local matrix.
 - `getLocalRotation() : object` - Gets local rotation.
 - `getLocalScale() : object` - Gets local scale.
 - `getLocalUp() : object` - Gets local up direction.
 - `getMeshComponent() : any` - Gets the first mesh component, or undefined when none exist.
 - `getMeshComponents() : array` - Gets mesh components for this node.
-- `getMeshes() : array` - Gets mesh objects from all valid mesh components attached to this node.
 - `getSkinnedMeshComponent() : any` - Gets the first skinned-mesh component, or undefined when none exist.
 - `getWorldForward() : object` - Gets world forward direction.
 - `getWorldMatrix() : object` - Gets world transform matrix.
-- `getWorldPosition() : object` - Gets world position as a Vec3 extracted from the translation column of the world matrix.
+- `getWorldPosition() : object` - Gets world position in world units as a Vec3 extracted from the world matrix translation.
 - `getWorldRight() : object` - Gets world right direction.
 - `getWorldRotation() : object` - Gets world rotation derived from world matrix quaternion cast.
-- `getWorldScale() : object` - Gets world scale derived from world matrix basis vector lengths.
+- `getWorldScale() : object` - Gets unitless world scale factors derived from world-matrix basis vector lengths.
 - `getWorldUp() : object` - Gets world up direction.
 - `removeAllComponents()` - Removes all components from this node.
 - `removeComponent(component : object)` - Removes the given attached component instance from this node when found.
 - `removeFromParent()` - Removes this node from its current parent.
 - `setLocalMatrix(matrix : object)` - Sets local transform matrix.
-- `setLocalPosition(position : object)` - Sets local position.
+- `setLocalPosition(position : object)` - Sets local position in world units.
 - `setLocalRotation(rotation : object)` - Sets local rotation.
-- `setLocalScale(scale : object)` - Sets local scale.
+- `setLocalScale(scale : object)` - Sets unitless local scale factors.
 
 ### GM3D_Shader
 
@@ -929,6 +928,543 @@ change in future!
 - `one() : object` - Returns a new (1, 1, 1, 1) vector.
 - `zero() : object` - Returns a new (0, 0, 0, 0) vector.
 
+### GM3D_RaycastHit
+
+**Properties:**
+
+- `node : object` - Scene node associated with the hit body.
+- `point : object` - World-space hit point.
+- `normal : object` - World-space hit normal.
+- `distance : real` - Distance from the query origin to `point` in metres (world units).
+
+### GM3D_OverlapHit
+
+**Properties:**
+
+- `node : object` - Scene node associated with the overlapped body.
+- `closestPoint : object` - World-space closest point on the overlapped body.
+
+### GM3D_ContactEvent
+
+**Properties:**
+
+- `nodeA : object` - First scene node in the contact pair.
+- `nodeB : object` - Second scene node in the contact pair.
+- `point : object` - World-space contact point.
+- `normal : object` - World-space contact normal.
+- `impactVelocity : real` - Closing speed along the contact normal in m/s.
+- `type : real` - Contact event kind (`GM3D_EPhysicsContactEvent`).
+- `selfNode : object` - Callback-only alias for the receiving node.
+- `otherNode : object` - Callback-only alias for the opposite node.
+
+### GM3D_PhysicsBodyComponent
+
+**Constructor:**
+
+`new GM3D_PhysicsBodyComponent()`
+
+**Methods:**
+
+- `getMotionType() : real` - Gets motion type (`GM3D_EPhysicsMotionType`).
+- `setMotionType(motionType : int32)` - Sets motion type when `motionType` is in `[0, 2]`.
+- `getLayer() : int32` - Gets collision layer (`GM3D_EPhysicsLayer`).
+- `setLayer(layer : int32)` - Sets collision layer and requires a single valid `GM3D_EPhysicsLayer` bit.
+- `getMass() : real` - Gets body mass in kilograms.
+- `setMass(mass : real)` - Sets body mass in kilograms.
+- `getLinearDamping() : real` - Gets unitless linear-damping coefficient.
+- `setLinearDamping(damping : real)` - Sets unitless linear-damping coefficient.
+- `getAngularDamping() : real` - Gets unitless angular-damping coefficient.
+- `setAngularDamping(damping : real)` - Sets unitless angular-damping coefficient.
+- `getGravityFactor() : real` - Gets unitless gravity multiplier applied to world gravity.
+- `setGravityFactor(factor : real)` - Sets unitless gravity multiplier applied to world gravity.
+- `getIsSensor() : bool` - Gets whether the body is treated as a sensor.
+- `setIsSensor(isSensor : bool)` - Sets whether the body is treated as a sensor.
+- `getStartAwake() : bool` - Gets initial awake state.
+- `setStartAwake(startAwake : bool)` - Sets initial awake state.
+- `getEnabled() : bool` - Gets whether the body component is enabled.
+- `setEnabled(enabled : bool)` - Sets whether the body component is enabled.
+- `getMotionQuality() : real` - Gets motion quality (`GM3D_EPhysicsMotionQuality`).
+- `setMotionQuality(quality : int32)` - Sets motion quality when `quality` is in `[0, 1]`.
+- `getAllowSleeping() : bool` - Gets whether sleeping is allowed.
+- `setAllowSleeping(allow : bool)` - Sets whether sleeping is allowed.
+- `getCenterOfMassOffset() : object` - Gets body-local center-of-mass offset in world units as `GM3D_Vec3`.
+- `setCenterOfMassOffset(offset : object)` - Sets body-local center-of-mass offset in world units from `GM3D_Vec3`.
+- `getLockedLinearAxes() : real` - Gets linear axis lock mask (`GM3D_EPhysicsAxisLock` bits).
+- `setLockedLinearAxes(mask : int32)` - Sets linear axis lock mask, masked to `GM3D_EPhysicsAxisLock.All`.
+- `getLockedAngularAxes() : real` - Gets angular axis lock mask (`GM3D_EPhysicsAxisLock` bits).
+- `setLockedAngularAxes(mask : int32)` - Sets angular axis lock mask, masked to `GM3D_EPhysicsAxisLock.All`.
+- `getCollisionGroup() : real` - Gets collision group ID used for fine-grained pairwise collision exclusion.
+- `setCollisionGroup(group : real)` - Sets collision group ID used for fine-grained pairwise collision exclusion.
+- `getCollisionSubGroup() : real` - Gets collision sub-group ID within the body's collision group.
+- `setCollisionSubGroup(subGroup : real)` - Sets collision sub-group ID within the body's collision group.
+- `addContactCallback(callbackFn : func, eventMask? : int32) : int32` - Registers a per-body contact callback and returns listener ID. `eventMask` defaults to all contact events.
+- `removeContactCallback(listenerId : int32) : bool` - Unregisters a previously registered callback ID.
+- `clearContactCallbacks()` - Removes all contact callbacks for this body.
+- `setContactCallbacksEnabled(enabled : bool)` - Enables or disables callback dispatch for this body.
+
+### GM3D_PhysicsShapeComponent
+
+**Constructor:**
+
+`new GM3D_PhysicsShapeComponent()`
+
+**Methods:**
+
+- `getShapeType() : real` - Gets shape type (`GM3D_EPhysicsShapeType`).
+- `setShapeType(shapeType : int32)` - Sets shape type when `shapeType` is in `[0, 5]`.
+- `getHalfExtents() : object` - Gets shape dimensions in world units as `GM3D_Vec3` (box: xyz half-extents, sphere/capsule/cylinder: x radius, y half-height).
+- `setHalfExtents(halfExtents : object)` - Sets shape dimensions in world units from `GM3D_Vec3`.
+- `getLocalOffset() : object` - Gets local shape offset in world units as `GM3D_Vec3`.
+- `setLocalOffset(offset : object)` - Sets local shape offset in world units from `GM3D_Vec3`.
+- `getLocalRotation() : object` - Gets local shape rotation as `GM3D_Quaternion`.
+- `setLocalRotation(rotation : object)` - Sets local shape rotation from `GM3D_Quaternion`.
+- `getFriction() : real` - Gets unitless friction coefficient.
+- `setFriction(friction : real)` - Sets unitless friction coefficient.
+- `getRestitution() : real` - Gets unitless restitution (bounciness) coefficient in `[0, 1]`.
+- `setRestitution(restitution : real)` - Sets unitless restitution (bounciness) coefficient in `[0, 1]`.
+- `getSubshapeLayer() : real` - Gets sub-shape layer tag used to identify this shape within a compound body.
+- `setSubshapeLayer(layer : int32)` - Sets sub-shape layer tag used to identify this shape within a compound body.
+
+### GM3D_PhysicsConstraintComponent
+
+**Constructor:**
+
+`new GM3D_PhysicsConstraintComponent()`
+
+**Methods:**
+
+- `getType() : real` - Gets constraint type (`GM3D_EPhysicsConstraintType`).
+- `setType(constraintType : int32)` - Sets constraint type when `constraintType` is in `[0, 5]`.
+- `getNodeB() : object` - Gets the second constrained node.
+- `setNodeB(node : object)` - Sets the second constrained node.
+- `getPivot() : object` - Gets local pivot on node A as `GM3D_Vec3`.
+- `setPivot(pivot : object)` - Sets local pivot on node A from `GM3D_Vec3`.
+- `getPivotB() : object` - Gets local pivot on node B as `GM3D_Vec3`.
+- `setPivotB(pivot : object)` - Sets local pivot on node B from `GM3D_Vec3`.
+- `getHingeAxis() : object` - Gets hinge axis as `GM3D_Vec3`.
+- `setHingeAxis(axis : object)` - Sets hinge axis from `GM3D_Vec3`.
+- `getHingeNormal() : object` - Gets hinge normal as `GM3D_Vec3`.
+- `setHingeNormal(normal : object)` - Sets hinge normal from `GM3D_Vec3`.
+- `getSliderAxis() : object` - Gets slider axis as `GM3D_Vec3`.
+- `setSliderAxis(axis : object)` - Sets slider axis from `GM3D_Vec3`.
+- `getTwistAxis() : object` - Gets twist axis as `GM3D_Vec3`.
+- `setTwistAxis(axis : object)` - Sets twist axis from `GM3D_Vec3`.
+- `getLimitsEnabled() : bool` - Gets whether limits are enabled.
+- `setLimitsEnabled(enabled : bool)` - Sets whether limits are enabled.
+- `getLimitMin() : real` - Gets minimum limit value.
+- `setLimitMin(value : real)` - Sets minimum limit value.
+- `getLimitMax() : real` - Gets maximum limit value.
+- `setLimitMax(value : real)` - Sets maximum limit value.
+- `getHalfConeAngle() : real` - Gets cone half-angle in radians.
+- `setHalfConeAngle(angle : real)` - Sets cone half-angle in radians.
+- `getHalfTwistAngle() : real` - Gets twist half-angle in radians.
+- `setHalfTwistAngle(angle : real)` - Sets twist half-angle in radians.
+- `getSpringFrequency() : real` - Gets spring frequency in hertz.
+- `setSpringFrequency(hz : real)` - Sets spring frequency in hertz.
+- `getSpringDamping() : real` - Gets spring damping ratio.
+- `setSpringDamping(ratio : real)` - Sets spring damping ratio.
+- `getLimitSpringFrequency() : real` - Gets soft-limit spring frequency in hertz.
+- `setLimitSpringFrequency(hz : real)` - Sets soft-limit spring frequency in hertz.
+- `getLimitSpringDamping() : real` - Gets limit spring damping ratio.
+- `setLimitSpringDamping(ratio : real)` - Sets limit spring damping ratio.
+- `getMaxFriction() : real` - Gets motor-friction limit (`N*m` for hinge, `N` for slider).
+- `setMaxFriction(friction : real)` - Sets motor-friction limit (`N*m` for hinge, `N` for slider).
+
+### GM3D_CharacterControllerComponent
+
+**Constructor:**
+
+`new GM3D_CharacterControllerComponent()`
+
+**Methods:**
+
+- `getRadius() : real` - Gets capsule radius in metres.
+- `setRadius(radius : real)` - Sets capsule radius in metres.
+- `getHalfHeight() : real` - Gets capsule cylinder half-height in metres (excluding hemispheres).
+- `setHalfHeight(halfHeight : real)` - Sets capsule cylinder half-height in metres.
+- `getMaxSlopeAngle() : real` - Gets maximum walkable slope angle in radians.
+- `setMaxSlopeAngle(angle : real)` - Sets maximum walkable slope angle in radians.
+- `getStepHeight() : real` - Gets maximum step-up height in metres.
+- `setStepHeight(height : real)` - Sets maximum step-up height in metres.
+- `getLayer() : int32` - Gets character collision layer (`GM3D_EPhysicsLayer`).
+- `setLayer(layer : int32)` - Sets collision layer and requires a single valid GM3D_EPhysicsLayer bit.
+- `getMaxStrength() : real` - Gets maximum penetration-resolution force in newtons.
+- `setMaxStrength(maxStrength : real)` - Sets maximum penetration-resolution force in newtons.
+- `getMass() : real` - Gets character mass in kilograms.
+- `setMass(mass : real)` - Sets character mass in kilograms.
+- `getPredictiveContactDistance() : real` - Gets predictive contact look-ahead distance in metres.
+- `setPredictiveContactDistance(distance : real)` - Sets predictive contact look-ahead distance in metres.
+- `getCharacterPadding() : real` - Gets capsule skin width in metres.
+- `setCharacterPadding(padding : real)` - Sets capsule skin width in metres.
+- `getPenetrationRecoverySpeed() : real` - Gets penetration recovery fraction per simulation step (`0` none, `1` full).
+- `setPenetrationRecoverySpeed(speed : real)` - Sets penetration recovery fraction per simulation step.
+- `getEnhancedInternalEdgeRemoval() : bool` - Gets whether enhanced internal-edge handling is enabled.
+- `setEnhancedInternalEdgeRemoval(enabled : bool)` - Enables or disables enhanced internal-edge handling.
+- `getSupportingVolumePlaneOffset() : real` - Gets supporting-volume plane offset in metres from capsule base.
+- `setSupportingVolumePlaneOffset(offset : real)` - Sets supporting-volume plane offset in metres from capsule base.
+- `getCanPushDynamicBodies() : bool` - Gets whether the character can push dynamic bodies.
+- `setCanPushDynamicBodies(enabled : bool)` - Enables or disables pushing of dynamic bodies.
+- `getCanBePushedByDynamicBodies() : bool` - Gets whether dynamic bodies can push this character.
+- `setCanBePushedByDynamicBodies(enabled : bool)` - Enables or disables being pushed by dynamic bodies.
+
+### GM3D_PhysicsVehicleWheelComponent
+
+**Constructor:**
+
+`new GM3D_PhysicsVehicleWheelComponent()`
+
+**Methods:**
+
+- `getRadius() : real` - Gets wheel radius in metres.
+- `setRadius(radius : real)` - Sets wheel radius in metres.
+- `getWidth() : real` - Gets wheel width in metres.
+- `setWidth(width : real)` - Sets wheel width in metres.
+- `getMaxSteerAngle() : real` - Gets maximum steer angle in radians.
+- `setMaxSteerAngle(angle : real)` - Sets max steer angle in radians. Values < 0 are ignored.
+- `getSuspensionDirection() : object` - Gets vehicle-local suspension direction unit vector.
+- `setSuspensionDirection(dir : object)` - Sets vehicle-local suspension direction unit vector.
+- `getSteeringAxis() : object` - Gets vehicle-local steering axis unit vector.
+- `setSteeringAxis(axis : object)` - Sets vehicle-local steering axis unit vector.
+- `getWheelUp() : object` - Gets vehicle-local wheel up axis unit vector.
+- `setWheelUp(up : object)` - Sets vehicle-local wheel up axis unit vector.
+- `getWheelForward() : object` - Gets vehicle-local wheel forward axis unit vector.
+- `setWheelForward(forward : object)` - Sets vehicle-local wheel forward axis unit vector.
+- `getSuspensionMinLength() : real` - Gets minimum suspension extension length in metres.
+- `setSuspensionMinLength(length : real)` - Sets minimum suspension extension length in metres.
+- `getSuspensionMaxLength() : real` - Gets maximum suspension extension length in metres.
+- `setSuspensionMaxLength(length : real)` - Sets maximum suspension extension length in metres.
+- `getSuspensionPreloadLength() : real` - Gets suspension preload offset in metres.
+- `setSuspensionPreloadLength(length : real)` - Sets suspension preload offset in metres.
+- `getSuspensionFrequency() : real` - Gets suspension spring frequency in hertz.
+- `setSuspensionFrequency(frequency : real)` - Sets suspension frequency. Values <= 0 are ignored.
+- `getSuspensionDamping() : real` - Gets suspension spring damping ratio (unitless).
+- `setSuspensionDamping(damping : real)` - Sets suspension spring damping ratio (unitless).
+- `getInertia() : real` - Gets wheel rotational inertia in `kg*m^2`.
+- `setInertia(inertia : real)` - Sets wheel inertia. Values <= 0 are ignored.
+- `getAngularDamping() : real` - Gets wheel angular damping coefficient (unitless).
+- `setAngularDamping(damping : real)` - Sets wheel angular damping coefficient (unitless).
+- `getLongitudinalFrictionCurve() : array` - Gets longitudinal tire curve points `(slipRatio, frictionCoefficient)`.
+- `setLongitudinalFrictionCurve(points : array)` - Sets longitudinal tire curve points `(slipRatio, frictionCoefficient)`.
+- `getLateralFrictionCurve() : array` - Gets lateral tire curve points `(slipAngleRadians, frictionCoefficient)`.
+- `setLateralFrictionCurve(points : array)` - Sets lateral tire curve points `(slipAngleRadians, frictionCoefficient)`.
+- `getRollingResistance() : real` - Gets extra rolling-resistance angular damping coefficient (unitless).
+- `setRollingResistance(resistance : real)` - Sets extra rolling-resistance angular damping coefficient (unitless).
+- `getLongitudinalStiffnessFactor() : real` - Gets unitless multiplier applied to longitudinal friction.
+- `setLongitudinalStiffnessFactor(factor : real)` - Sets unitless multiplier applied to longitudinal friction.
+- `getLateralStiffnessFactor() : real` - Gets unitless multiplier applied to lateral friction.
+- `setLateralStiffnessFactor(factor : real)` - Sets unitless multiplier applied to lateral friction.
+- `getMaxBrakeTorque() : real` - Gets service-brake torque limit in `N*m`.
+- `setMaxBrakeTorque(torque : real)` - Sets service-brake torque limit in `N*m`.
+- `getMaxHandBrakeTorque() : real` - Gets handbrake torque limit in `N*m`.
+- `setMaxHandBrakeTorque(torque : real)` - Sets handbrake torque limit in `N*m`.
+- `getIsDrivenWheel() : bool` - Gets whether this wheel can receive drive torque.
+- `setIsDrivenWheel(driven : bool)` - Sets whether this wheel can receive drive torque.
+- `getTrackSide() : real` - Gets tracked-side assignment (`GM3D_EPhysicsTrackSide`).
+- `setTrackSide(side : int32)` - Sets track side and requires side in range [0, 1].
+
+### GM3D_PhysicsVehiclePowertrainComponent
+
+**Constructor:**
+
+`new GM3D_PhysicsVehiclePowertrainComponent()`
+
+**Methods:**
+
+- `getMaxTorque() : real` - Gets peak engine torque in `N*m`.
+- `setMaxTorque(torque : real)` - Sets peak engine torque in `N*m`.
+- `getAutomaticTransmission() : bool` - Gets whether automatic gear shifting is enabled.
+- `setAutomaticTransmission(automatic : bool)` - Enables or disables automatic gear shifting.
+- `getMinRPM() : real` - Gets engine idle/minimum RPM target.
+- `setMinRPM(rpm : real)` - Sets engine idle/minimum RPM target.
+- `getMaxRPM() : real` - Gets engine redline/maximum RPM target.
+- `setMaxRPM(rpm : real)` - Sets engine redline/maximum RPM target.
+- `getInertia() : real` - Gets engine rotational inertia in `kg*m^2`.
+- `setInertia(inertia : real)` - Sets engine rotational inertia in `kg*m^2`.
+- `getAngularDamping() : real` - Gets engine angular damping coefficient (unitless).
+- `setAngularDamping(damping : real)` - Sets engine angular damping coefficient (unitless).
+- `getClutchStrength() : real` - Gets clutch engagement strength in `N*m*s`.
+- `setClutchStrength(strength : real)` - Sets clutch engagement strength in `N*m*s`.
+- `getShiftUpRPM() : real` - Gets automatic upshift RPM threshold.
+- `setShiftUpRPM(rpm : real)` - Sets automatic upshift RPM threshold.
+- `getShiftDownRPM() : real` - Gets automatic downshift RPM threshold.
+- `setShiftDownRPM(rpm : real)` - Sets automatic downshift RPM threshold.
+- `getGearCount() : real` - Gets active forward-gear count.
+- `setGearCount(count : int32)` - Sets active gear count. Must be > 0 and not exceed the internal gear ratio slot count.
+- `getGearRatio(gearIndex : int32) : real` - Gets unitless forward gear ratio at `gearIndex`.
+- `setGearRatio(gearIndex : int32, ratio : real)` - Sets unitless forward gear ratio for one active gear slot.
+- `getReverseGearRatio() : real` - Gets unitless reverse gear ratio (typically negative).
+- `setReverseGearRatio(ratio : real)` - Sets unitless reverse gear ratio.
+- `getFinalDriveRatio() : real` - Gets unitless final-drive ratio.
+- `setFinalDriveRatio(ratio : real)` - Sets final drive ratio. Values <= 0 are ignored.
+
+### GM3D_PhysicsVehicleDifferentialComponent
+
+**Constructor:**
+
+`new GM3D_PhysicsVehicleDifferentialComponent()`
+
+**Methods:**
+
+- `getLeftWheelIndex() : real` - Gets left wheel index in the owning vehicle wheel list.
+- `setLeftWheelIndex(index : int32)` - Sets left wheel index in the owning vehicle wheel list.
+- `getRightWheelIndex() : real` - Gets right wheel index in the owning vehicle wheel list.
+- `setRightWheelIndex(index : int32)` - Sets right wheel index in the owning vehicle wheel list.
+- `getLimitedSlipRatio() : real` - Gets unitless limited-slip ratio (`>= 0`).
+- `setLimitedSlipRatio(ratio : real)` - Sets unitless limited-slip ratio (`>= 0`).
+- `getEngineTorqueRatio() : real` - Gets unitless engine-torque share ratio (`>= 0`).
+- `setEngineTorqueRatio(ratio : real)` - Sets unitless engine-torque share ratio (`>= 0`).
+
+### GM3D_PhysicsVehicleAntiRollBarComponent
+
+**Constructor:**
+
+`new GM3D_PhysicsVehicleAntiRollBarComponent()`
+
+**Methods:**
+
+- `getLeftWheelIndex() : real` - Gets left wheel index in the owning vehicle wheel list.
+- `setLeftWheelIndex(index : int32)` - Sets left wheel index in the owning vehicle wheel list.
+- `getRightWheelIndex() : real` - Gets right wheel index in the owning vehicle wheel list.
+- `setRightWheelIndex(index : int32)` - Sets right wheel index in the owning vehicle wheel list.
+- `getStiffness() : real` - Gets anti-roll stiffness in `N*m` per radian of suspension-travel difference.
+- `setStiffness(stiffness : real)` - Sets anti-roll stiffness in `N*m` per radian of suspension-travel difference.
+
+### GM3D_PhysicsVehicleMotorcycleComponent
+
+**Constructor:**
+
+`new GM3D_PhysicsVehicleMotorcycleComponent()`
+
+**Methods:**
+
+- `getMaxLeanAngle() : real` - Gets MaxLeanAngle in radians.
+- `setMaxLeanAngle(angle : real)` - Sets MaxLeanAngle in radians.
+- `getLeanSpringConstant() : real` - Gets lean spring stiffness in `N*m` per radian of lean.
+- `setLeanSpringConstant(constant : real)` - Sets lean spring stiffness in `N*m` per radian of lean.
+- `getLeanSpringDamping() : real` - Gets lean spring damping in `N*m*s` per radian per second.
+- `setLeanSpringDamping(damping : real)` - Sets lean spring damping in `N*m*s` per radian per second.
+- `getLeanSpringIntegrationCoefficient() : real` - Gets unitless integral gain used by lean control.
+- `setLeanSpringIntegrationCoefficient(coefficient : real)` - Sets unitless integral gain used by lean control.
+- `getLeanSpringIntegrationCoefficientDecay() : real` - Gets integral-term decay rate parameter.
+- `setLeanSpringIntegrationCoefficientDecay(decay : real)` - Sets integral-term decay rate parameter.
+- `getLeanSmoothingFactor() : real` - Gets unitless lean smoothing factor in `[0, 1]`.
+- `setLeanSmoothingFactor(factor : real)` - Sets unitless lean smoothing factor in `[0, 1]`.
+- `getEnableLeanController() : bool` - Gets whether automatic lean control is enabled.
+- `setEnableLeanController(enabled : bool)` - Enables or disables automatic lean control.
+- `getEnableLeanSteeringLimit() : bool` - Gets whether steering is limited by current lean.
+- `setEnableLeanSteeringLimit(enabled : bool)` - Enables or disables steering limits based on current lean.
+
+### GM3D_PhysicsVehicleTrackedComponent
+
+**Constructor:**
+
+`new GM3D_PhysicsVehicleTrackedComponent()`
+
+**Methods:**
+
+- `getLeftDrivenWheelIndex() : real` - Gets driven wheel index for the left track.
+- `setLeftDrivenWheelIndex(index : int32)` - Sets driven wheel index for the left track.
+- `getRightDrivenWheelIndex() : real` - Gets driven wheel index for the right track.
+- `setRightDrivenWheelIndex(index : int32)` - Sets driven wheel index for the right track.
+- `addLeftWheelIndex(index : int32)` - Appends a wheel index to the left-track wheel list.
+- `clearLeftWheelIndices()` - Clears the left-track wheel list.
+- `addRightWheelIndex(index : int32)` - Appends a wheel index to the right-track wheel list.
+- `clearRightWheelIndices()` - Clears the right-track wheel list.
+- `getLeftTrackInertia() : real` - Gets left-track drivetrain inertia in `kg*m^2`.
+- `setLeftTrackInertia(inertia : real)` - Sets left-track drivetrain inertia in `kg*m^2`.
+- `getRightTrackInertia() : real` - Gets right-track drivetrain inertia in `kg*m^2`.
+- `setRightTrackInertia(inertia : real)` - Sets right-track drivetrain inertia in `kg*m^2`.
+- `getLeftTrackAngularDamping() : real` - Gets left-track angular damping coefficient (unitless).
+- `setLeftTrackAngularDamping(damping : real)` - Sets left-track angular damping coefficient (unitless).
+- `getRightTrackAngularDamping() : real` - Gets right-track angular damping coefficient (unitless).
+- `setRightTrackAngularDamping(damping : real)` - Sets right-track angular damping coefficient (unitless).
+- `getLeftTrackMaxBrakeTorque() : real` - Gets left-track maximum brake torque in `N*m`.
+- `setLeftTrackMaxBrakeTorque(torque : real)` - Sets left-track maximum brake torque in `N*m`.
+- `getRightTrackMaxBrakeTorque() : real` - Gets right-track maximum brake torque in `N*m`.
+- `setRightTrackMaxBrakeTorque(torque : real)` - Sets right-track maximum brake torque in `N*m`.
+- `getLeftTrackDifferentialRatio() : real` - Gets unitless left-track differential ratio (`> 0`).
+- `setLeftTrackDifferentialRatio(ratio : real)` - Sets unitless left-track differential ratio (`> 0`).
+- `getRightTrackDifferentialRatio() : real` - Gets unitless right-track differential ratio (`> 0`).
+- `setRightTrackDifferentialRatio(ratio : real)` - Sets unitless right-track differential ratio (`> 0`).
+
+### GM3D_PhysicsVehicleComponent
+
+**Constructor:**
+
+`new GM3D_PhysicsVehicleComponent()`
+
+**Properties:**
+
+- `wheelCount : real` - Gets number of configured wheel components.
+- `differentialCount : real` - Gets number of configured differential components.
+- `antiRollBarCount : real` - Gets number of configured anti-roll-bar components.
+
+**Methods:**
+
+- `getControllerType() : real` - Gets vehicle controller type (`GM3D_EPhysicsVehicleControllerType`).
+- `setControllerType(controllerType : int32)` - Sets controller type. Allowed values are GM3D_EPhysicsVehicleControllerType [0..2].
+- `getLocalUp() : object` - Gets vehicle-local up axis unit vector.
+- `setLocalUp(up : object)` - Sets vehicle-local up axis unit vector.
+- `getLocalForward() : object` - Gets vehicle-local forward axis unit vector.
+- `setLocalForward(forward : object)` - Sets vehicle-local forward axis unit vector.
+- `addWheel(wheel : object)` - Adds a wheel component handle to this vehicle.
+- `removeWheel(wheel : object)` - Removes a wheel component handle from this vehicle.
+- `getWheel(index : int32) : object` - Gets wheel component by index. Throws on out-of-range index.
+- `clearWheels()` - Clears all wheel component handles.
+- `setPowertrain(powertrain : object)` - Assigns the powertrain component handle. The component must be attached.
+- `getPowertrain() : object` - Gets the assigned powertrain component.
+- `addDifferential(differential : object)` - Adds a differential component handle.
+- `removeDifferential(differential : object)` - Removes a differential component handle.
+- `getDifferential(index : int32) : object` - Gets differential component by index. Throws on out-of-range index.
+- `clearDifferentials()` - Clears all differential component handles.
+- `addAntiRollBar(antiRollBar : object)` - Adds an anti-roll-bar component handle.
+- `removeAntiRollBar(antiRollBar : object)` - Removes an anti-roll-bar component handle.
+- `getAntiRollBar(index : int32) : object` - Gets anti-roll bar component by index. Throws on out-of-range index.
+- `clearAntiRollBars()` - Clears all anti-roll-bar component handles.
+- `setMotorcycleSettings(motorcycle : object)` - Assigns motorcycle settings component. The component must be attached.
+- `getMotorcycleSettings() : object` - Gets assigned motorcycle settings component.
+- `setTrackedSettings(tracked : object)` - Assigns tracked settings component. The component must be attached.
+- `getTrackedSettings() : object` - Gets assigned tracked-drive settings component.
+- `getMaxPitchRollAngle() : real` - Gets MaxPitchRollAngle in radians.
+- `setMaxPitchRollAngle(angle : real)` - Sets MaxPitchRollAngle in radians.
+- `getGravityFactor() : real` - Gets unitless vehicle-level gravity multiplier.
+- `setGravityFactor(factor : real)` - Sets unitless vehicle-level gravity multiplier.
+- `getSteeringMaxRate() : real` - Gets steer-angle rate limit in `rad/s` (`0` disables rate limiting).
+- `setSteeringMaxRate(rate : real)` - Sets steer-angle rate limit in `rad/s` (`>= 0`).
+- `getSteeringSpeedFactorCurve() : array` - Gets speed steering curve as `(speedMPS, multiplier)` points.
+- `setSteeringSpeedFactorCurve(points : array)` - Sets speed steering curve as `(speedMPS, multiplier)` points.
+- `getCollisionTesterType() : real` - Gets wheel collision tester type (`GM3D_EPhysicsVehicleCollisionTesterType`).
+- `setCollisionTesterType(testerType : int32)` - Sets wheel collision tester type.
+- `getCollisionTesterMaxSlopeAngle() : real` - Gets CollisionTesterMaxSlopeAngle in radians.
+- `setCollisionTesterMaxSlopeAngle(angle : real)` - Sets CollisionTesterMaxSlopeAngle in radians.
+- `getCollisionTesterRadius() : real` - Gets collision-tester radius in world units.
+- `setCollisionTesterRadius(radius : real)` - Sets collision-tester radius in world units (`> 0`).
+- `getCollisionTesterConvexRadiusFraction() : real` - Gets unitless convex-radius fraction used by cylinder collision testing.
+- `setCollisionTesterConvexRadiusFraction(fraction : real)` - Sets unitless convex-radius fraction in `(0, 1)`.
+- `getStepsBetweenCollisionTestActive() : real` - Gets simulation-step count between wheel collision tests while active.
+- `setStepsBetweenCollisionTestActive(steps : int32)` - Sets simulation-step count between wheel collision tests while active (`> 0`).
+- `getStepsBetweenCollisionTestInactive() : real` - Gets simulation-step count between wheel collision tests while inactive.
+- `setStepsBetweenCollisionTestInactive(steps : int32)` - Sets simulation-step count between wheel collision tests while inactive (`> 0`).
+
+### GM3D_PhysicsWorld
+
+**Constructor:**
+
+`new GM3D_PhysicsWorld(scene : object, config? : object)`
+
+**Properties:**
+
+- `fixedTimeStep : real` - Gets fixed simulation tick in seconds.
+- `maxSubSteps : real` - Gets maximum sub-step count per `step()` call.
+- `interpolationAlpha : real` - Gets normalized render interpolation alpha in `[0, 1]`.
+
+**Methods:**
+
+- `addNode(node : object)` - Registers a node body in the world. The node must have PhysicsBodyComponent and at least one PhysicsShapeComponent.
+- `syncScene()` - Synchronizes scene physics state.
+- `addTree(root : object)` - Registers `root` and all descendants as bodies when eligible.
+- `removeNode(node : object) : bool` - Removes a node body from the world. Fails for wheel nodes used by active vehicles.
+- `rebuildNode(node : object) : bool` - Rebuilds one registered body from current component data.
+- `step(dt : real)` - Advances simulation by `dt` seconds and dispatches queued body contact callbacks.
+- `interpolateForRender()` - Interpolates physics transforms for rendering.
+- `restoreSimulationPositions()` - Restores transforms to last simulation state.
+- `raycast(origin : object, direction : object, maxDistance : real, layerMask? : int32, ignoreNodes? : array) : any` - Casts a ray in world space up to `maxDistance` world units and returns the closest hit or undefined.
+- `raycastAll(origin : object, direction : object, maxDistance : real, layerMask? : int32, ignoreNodes? : array, maxHits? : int32) : array` - Casts a ray in world space up to `maxDistance` world units and returns up to `maxHits` hits (`256` default).
+- `shapeCast(shapeType : int32, halfExtents : object, origin : object, rotation : object, sweep : object, layerMask? : int32, ignoreNodes? : array, maxHits? : int32) : array` - Sweeps a shape from `origin` by `sweep` (world-units displacement). `halfExtents` are shape dimensions in world units.
+- `overlapSphere(center : object, radius : real, layerMask? : int32, ignoreNodes? : array, maxHits? : int32) : array` - Overlaps a sphere with `radius` in world units.
+- `overlapBox(center : object, halfExtents : object, rotation : object, layerMask? : int32, ignoreNodes? : array, maxHits? : int32) : array` - Overlaps an oriented box with half-extents in world units.
+- `overlapCapsule(center : object, radius : real, halfHeight : real, rotation : object, layerMask? : int32, ignoreNodes? : array, maxHits? : int32) : array` - Overlaps an oriented capsule with radius and half-height in world units.
+- `overlapPoint(point : object, layerMask? : int32, ignoreNodes? : array, maxHits? : int32) : array` - Overlaps a point and returns hits. maxHits defaults to 256 when omitted.
+- `getClosestPointOnBody(node : object, worldPoint : object) : any` - Gets closest point on a body in world space (world units).
+- `getContactEvents() : array` - Gets contact events from the most recent simulation step.
+- `getContactEventsFiltered(eventMask? : int32, layerMask? : int32, node? : object) : array` - Returns contact events filtered by optional eventMask, layerMask, and node.
+- `getLinearVelocity(node : object) : object` - Gets body linear velocity in `m/s`.
+- `setLinearVelocity(node : object, velocity : object)` - Sets body linear velocity in `m/s`.
+- `getAngularVelocity(node : object) : object` - Gets body angular velocity in `rad/s`.
+- `setAngularVelocity(node : object, omega : object)` - Sets body angular velocity in `rad/s`.
+- `addLinearImpulse(node : object, impulse : object)` - Applies linear impulse in `N*s`.
+- `addForce(node : object, force : object)` - Applies force in newtons.
+- `addLinearImpulseAtPoint(node : object, impulse : object, worldPoint : object)` - Applies linear impulse in `N*s` at a world-space point.
+- `addForceAtPoint(node : object, force : object, worldPoint : object)` - Applies force in newtons at a world-space point.
+- `addAngularImpulse(node : object, angularImpulse : object)` - Applies angular impulse in `N*m*s`.
+- `addTorque(node : object, torque : object)` - Applies torque in `N*m`.
+- `getBodyPosition(node : object) : object` - Gets body world position in world units.
+- `getBodyRotation(node : object) : object` - Gets body world rotation as a quaternion.
+- `setBodyPositionRotation(node : object, position : object, rotation : object, activate : bool)` - Sets body world transform (`position` in world units, `rotation` quaternion).
+- `activateBody(node : object)` - Calls the corresponding physics API.
+- `deactivateBody(node : object)` - Calls the corresponding physics API.
+- `isBodyActive(node : object) : bool` - Checks whether BodyActive.
+- `setBodyFriction(node : object, friction : real)` - Sets unitless body friction coefficient (`[0, 1]`).
+- `getBodyFriction(node : object) : real` - Gets unitless body friction coefficient.
+- `setBodyRestitution(node : object, restitution : real)` - Sets unitless body restitution coefficient (`[0, 1]`).
+- `getBodyRestitution(node : object) : real` - Gets unitless body restitution coefficient.
+- `setBodyMotionQuality(node : object, quality : int32)` - Sets motion quality (`GM3D_EPhysicsMotionQuality`).
+- `setBodyAllowSleeping(node : object, allow : bool)` - Enables or disables body sleeping.
+- `setBodyDOFLock(node : object, linMask : int32, angMask : int32)` - Sets linear and angular DOF lock masks (`GM3D_EPhysicsAxisLock` bits).
+- `getActivationEvents() : array` - Gets activation/deactivation events from the most recent simulation step.
+- `setLayerCollision(layerA : int32, layerB : int32, collides : bool)` - Sets collision response between two single GM3D_EPhysicsLayer values.
+- `getLayerCollision(layerA : int32, layerB : int32) : bool` - Gets collision response between two single GM3D_EPhysicsLayer values.
+- `setCollisionGroupPair(subGroupA : real, subGroupB : real, collides : bool)` - Sets collision response between two collision sub-group IDs, for per-body exclusion independent of layers.
+- `setMass(node : object, mass : real) : bool` - Sets dynamic body mass in kilograms.
+- `setLinearDamping(node : object, damping : real)` - Sets unitless linear-damping coefficient.
+- `setAngularDamping(node : object, damping : real)` - Sets unitless angular-damping coefficient.
+- `setGravityFactor(node : object, factor : real)` - Sets unitless gravity multiplier.
+- `setIsSensor(node : object, isSensor : bool)` - Enables or disables sensor (overlap-only) behavior.
+- `setGravity(gravity : object)` - Sets world gravity vector in `m/s^2`.
+- `getGravity() : object` - Gets world gravity vector in `m/s^2`.
+- `addConstraint(constraint : object) : bool` - Registers a constraint component and builds a runtime constraint.
+- `createPointConstraintBetween(nodeA : object, nodeB : object, localPivotA : object, localPivotB : object) : object` - Creates a point constraint using local-space pivots on both bodies.
+- `createDistanceConstraintBetween(nodeA : object, nodeB : object, localPivotA : object, localPivotB : object) : object` - Creates a distance constraint from local-space pivots. Distance limits are world-unit distances.
+- `createHingeConstraintBetween(nodeA : object, nodeB : object, localPivotA : object, localPivotB : object, localAxisA : object, localNormalA : object) : object` - Creates a hinge constraint from local-space pivots and hinge frame axes.
+- `createSliderConstraintBetween(nodeA : object, nodeB : object, localPivotA : object, localPivotB : object, localAxisA : object) : object` - Creates a slider constraint from local-space pivots and slider axis.
+- `removeConstraint(constraint : object) : bool` - Removes a runtime constraint.
+- `setConstraintEnabled(constraint : object, enabled : bool)` - Enables or disables solver participation for a constraint.
+- `setConstraintLimits(constraint : object, minVal : real, maxVal : real) : bool` - Sets constraint limits (hinge radians, slider metres, distance metres).
+- `setConstraintMotorEnabled(constraint : object, enabled : bool) : bool` - Enables or disables constraint motor drive.
+- `setConstraintMotorMode(constraint : object, mode : int32) : bool` - Sets constraint motor mode (`GM3D_EConstraintMotorMode`).
+- `setConstraintMotorTargetVelocity(constraint : object, target : real) : bool` - Sets motor target velocity (`rad/s` for hinge, `m/s` for slider).
+- `setConstraintMotorTargetPosition(constraint : object, target : real) : bool` - Sets motor target position (radians for hinge, metres for slider).
+- `setConstraintMotorMaxForce(constraint : object, maxForce : real) : bool` - Sets motor max force/torque limit.
+- `setConstraintMotorSpring(constraint : object, frequency : real, damping : real) : bool` - Sets motor spring (`frequency` in hertz, `damping` as ratio).
+- `setConstraintPivots(constraint : object, pivotA : object, pivotB : object) : bool` - Sets world-space anchor pivots.
+- `setConstraintFrame(constraint : object, axis : object, normal : object) : bool` - Sets world-space frame axes for hinge/slider/cone constraints.
+- `addCharacter(node : object)` - Registers a character controller for `node`.
+- `removeCharacter(node : object) : bool` - Removes the character controller for `node`.
+- `setCharacterVelocity(node : object, velocity : object)` - Sets the commanded character velocity in `m/s` for the next physics step.
+- `getCharacterVelocity(node : object) : object` - Gets the resolved character velocity in `m/s` from the last completed physics step (after collision and gravity response).
+- `getCharacterGroundState(node : object) : real` - Gets character ground state (`GM3D_ECharacterGroundState`).
+- `getCharacterGroundNormal(node : object) : object` - Gets world-space ground normal under the character.
+- `getCharacterGroundNode(node : object) : any` - Gets scene node currently supporting the character, or undefined.
+- `setCharacterShape(node : object, radius : real, halfHeight : real, maxPenetrationDepth : real) : bool` - Sets capsule radius/half-height in world units and max penetration depth in world units.
+- `characterJump(node : object, jumpSpeed : real) : bool` - Applies jump launch speed in `m/s` along world up.
+- `setCharacterStickToGroundEnabled(node : object, enabled : bool)` - Enables or disables stick-to-ground behavior.
+- `getCharacterContacts(node : object) : array` - Gets current solid character contacts.
+- `addVehicle(vehicle : object)` - Registers a vehicle from a configured vehicle component.
+- `removeVehicle(vehicle : object) : bool` - Removes a registered vehicle.
+- `rebuildVehicle(vehicle : object) : bool` - Rebuilds a registered vehicle from current component settings.
+- `setVehicleInput(vehicle : object, throttle : real, steering : real, brake : real, handBrake : real)` - Sets wheeled/motorcycle input. throttle/steering must be in [-1,1], brake/handBrake in [0,1].
+- `setTrackedVehicleInput(vehicle : object, forward : real, leftRatio : real, rightRatio : real, brake : real) : bool` - Sets tracked vehicle input. forward/leftRatio/rightRatio in [-1,1], leftRatio/rightRatio non-zero, brake in [0,1].
+- `setVehicleTransmissionMode(vehicle : object, automatic : bool)` - Enables or disables automatic transmission mode.
+- `setVehicleTargetGear(vehicle : object, gear : int32)` - Requests a target transmission gear index for manual mode.
+- `setMotorcycleLeanControllerEnabled(vehicle : object, enabled : bool) : bool` - Enables or disables automatic motorcycle lean control.
+- `setMotorcycleLeanSteeringLimitEnabled(vehicle : object, enabled : bool) : bool` - Enables or disables steering limits driven by lean angle.
+- `getVehicleControllerType(vehicle : object) : real` - Gets vehicle controller type (`GM3D_EPhysicsVehicleControllerType`).
+- `getVehicleSpeedMPS(vehicle : object) : real` - Gets chassis forward speed in `m/s`.
+- `getVehicleEngineRPM(vehicle : object) : real` - Gets engine speed in RPM.
+- `getVehicleCurrentGear(vehicle : object) : int32` - Gets current transmission gear index.
+- `getVehicleWheelCount(vehicle : object) : real` - Gets number of wheels in the built vehicle.
+- `getVehicleWheelState(vehicle : object, wheelIndex : int32) : any` - Gets per-wheel state (steer angle radians, angular velocity `rad/s`, suspension length metres, impulses `N*s`).
+- `getVehicleTrackState(vehicle : object, side : int32) : any` - Gets per-track state (track angular velocity `rad/s`, brake input normalized).
+- `setVehicleWheelAngularVelocity(vehicle : object, wheelIndex : int32, omega : real) : bool` - Sets wheel angular velocity in rad/s.
+- `setVehicleWheelBrakeTorque(vehicle : object, wheelIndex : int32, torque : real) : bool` - Sets wheel brake torque in `N*m`.
+- `setVehicleWheelSteer(vehicle : object, wheelIndex : int32, angle : real) : bool` - Sets wheel steer angle in radians.
+- `setVehicleClutch(vehicle : object, engagement : real) : bool` - Sets normalized clutch engagement in `[0, 1]`.
+- `setVehicleEngineRunning(vehicle : object, running : bool) : bool` - Enables or disables engine torque generation.
+- `setVehicleCollisionTester(vehicle : object, testerType : int32, radius : real, convexRadiusFraction : real) : bool` - Sets wheel collision tester. `radius` is in world units and `convexRadiusFraction` is unitless `(0, 1)` for cylinder casts.
+- `setDebugDrawEnabled(enabled : bool)` - Enables or disables physics debug rendering for this world.
+- `getDebugDrawEnabled() : bool` - Gets whether physics debug rendering is enabled for this world.
+- `destroy()` - Destroys the PhysicsWorld instance.
+
 ## Enums
 
 ### GM3D_ECameraProjection
@@ -951,3 +1487,93 @@ change in future!
 - `Directional = 0` - Infinite directional light with parallel rays.
 - `Point = 1` - Omnidirectional point light from a position.
 - `Spot = 2` - Cone-shaped spotlight.
+
+### GM3D_EPhysicsMotionType
+
+- `Static = 0` - Enum value.
+- `Kinematic = 1` - Enum value.
+- `Dynamic = 2` - Enum value.
+
+### GM3D_EPhysicsShapeType
+
+- `Box = 0` - Enum value.
+- `Sphere = 1` - Enum value.
+- `Capsule = 2` - Enum value.
+- `Cylinder = 3` - Enum value.
+- `Mesh = 4` - Enum value.
+- `ConvexHull = 5` - Enum value.
+- `ConvexDecomposition = 6` - Enum value.
+
+### GM3D_EPhysicsLayer
+
+- `Static = 1` - Enum value.
+- `Default = 2` - Enum value.
+- `Character = 4` - Enum value.
+- `Trigger = 8` - Enum value.
+- `Debris = 16` - Enum value.
+- `All = 31` - Enum value.
+
+### GM3D_ECharacterGroundState
+
+- `OnGround = 0` - Enum value.
+- `OnSteepGround = 1` - Enum value.
+- `NotSupported = 2` - Enum value.
+- `InAir = 3` - Enum value.
+
+### GM3D_EPhysicsConstraintType
+
+- `Fixed = 0` - Enum value.
+- `Point = 1` - Enum value.
+- `Hinge = 2` - Enum value.
+- `Slider = 3` - Enum value.
+- `Cone = 4` - Enum value.
+- `Distance = 5` - Enum value.
+
+### GM3D_EPhysicsContactEvent
+
+- `Enter = 0` - Enum value.
+- `Stay = 1` - Enum value.
+- `Exit = 2` - Enum value.
+
+### GM3D_EConstraintMotorMode
+
+- `Off = 0` - Enum value.
+- `Velocity = 1` - Enum value.
+- `Position = 2` - Enum value.
+
+### GM3D_EPhysicsContactEventMask
+
+- `Enter = 1` - Enum value.
+- `Stay = 2` - Enum value.
+- `Exit = 4` - Enum value.
+- `All = 7` - Enum value.
+
+### GM3D_EPhysicsMotionQuality
+
+- `Discrete = 0` - Enum value.
+- `LinearCast = 1` - Enum value.
+
+### GM3D_EPhysicsAxisLock
+
+- `None = 0` - Enum value.
+- `X = 1` - Enum value.
+- `Y = 2` - Enum value.
+- `Z = 4` - Enum value.
+- `All = 7` - Enum value.
+
+### GM3D_EPhysicsVehicleControllerType
+
+- `Wheeled = 0` - Enum value.
+- `Motorcycle = 1` - Enum value.
+- `Tracked = 2` - Enum value.
+
+### GM3D_EPhysicsVehicleCollisionTesterType
+
+- `Ray = 0` - Enum value.
+- `CastSphere = 1` - Enum value.
+- `CastCylinder = 2` - Enum value.
+
+### GM3D_EPhysicsTrackSide
+
+- `Left = 0` - Enum value.
+- `Right = 1` - Enum value.
