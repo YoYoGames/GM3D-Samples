@@ -6,5 +6,7 @@ released under the Creative Commons Zero (CC0) license.
 - **Platformer Kit** - <https://kenney.nl/assets/platformer-kit>
 - **Cube Pets** - <https://kenney.nl/assets/cube-pets>
 - **Mini Characters** - <https://kenney.nl/assets/mini-characters>
+- **Car Kit** - <https://kenney.nl/assets/car-kit>
+- **Blaster Kit** - <https://kenney.nl/assets/blaster-kit>
 - **Input Prompts** - <https://kenney.nl/assets/input-prompts>
 - **UI Audio** - <https://kenney.nl/assets/ui-audio>

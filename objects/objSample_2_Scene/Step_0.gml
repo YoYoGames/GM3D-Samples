@@ -9,14 +9,14 @@ if (keyboard_check_pressed(ord("P")))
 	if (split)
 	{
 		secPos = camPos.clone();
-		secYaw = camYaw;
-		secPitch = camPitch;
+		camNode1.setLocalPosition(secPos);
+		camNode1.setLocalRotation(camNode0.getLocalRotation());
 	}
 	else if (camIdx == 1)
 	{
 		camPos = secPos.clone();
-		camYaw = secYaw;
-		camPitch = secPitch;
+		camNode0.setLocalPosition(camPos);
+		camNode0.setLocalRotation(camNode1.getLocalRotation());
 	}
 
 	if (split)
@@ -60,23 +60,19 @@ if (split && keyboard_check_pressed(vk_tab))
 // Apply mouse-look to the currently active camera
 if (camIdx == 0)
 {
-	var _look = applyMouselook(
-		camYaw,
-		camPitch,
-		sense
-	);
-	camYaw = _look.yawDegrees;
-	camPitch = _look.pitchDegrees;
+	if (mouse_check_button(mb_right))
+	{
+		var _yawDelta = window_mouse_get_delta_x() * sense;
+		camComp0.updateMouselook(_yawDelta, window_mouse_get_delta_y() * sense, -85.0, 85.0);
+	}
 }
 else
 {
-	var _look = applyMouselook(
-		secYaw,
-		secPitch,
-		sense
-	);
-	secYaw = _look.yawDegrees;
-	secPitch = _look.pitchDegrees;
+	if (mouse_check_button(mb_right))
+	{
+		var _yawDelta = window_mouse_get_delta_x() * sense;
+		camComp1.updateMouselook(_yawDelta, window_mouse_get_delta_y() * sense, -85.0, 85.0);
+	}
 }
 
 // Gather movement input in camera-local space
@@ -84,8 +80,7 @@ if (camIdx == 0)
 {
 	camPos = moveCam(
 		camPos,
-		camYaw,
-		camPitch,
+		camNode0,
 		camSpeed,
 		fast
 	);
@@ -94,27 +89,15 @@ else
 {
 	secPos = moveCam(
 		secPos,
-		secYaw,
-		secPitch,
+		camNode1,
 		camSpeed,
 		fast
 	);
 }
 
-// Push both controller states into scene nodes
-setCamera(
-	camNode0,
-	camPos,
-	camYaw,
-	camPitch
-);
-
-setCamera(
-	camNode1,
-	secPos,
-	secYaw,
-	secPitch
-);
+// Push controller positions into scene nodes. Camera rotations are updated by mouselook.
+camNode0.setLocalPosition(camPos);
+camNode1.setLocalPosition(secPos);
 
 // Flush inherited scene updates after camera transforms
 event_inherited();

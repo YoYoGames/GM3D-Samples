@@ -33,17 +33,17 @@ var _lightComp = _light.component;
 var _env = createEnvVolume(
 	scene,
 	"envVolumeStatic",
-	new GM3D_Vec3(20000.0, 20000.0, 20000.0),
+	new GM3D_Vec3(20000.0),
 	make_colour_rgb(80, 80, 100)
 );
 var _envNode = _env.node;
 
 // Get scene bounds and apply camera position
-var _bounds = getBounds(scene);
+var _boundingSphere = scene.getBoundingSphere();
 
-orbitCenter = _bounds.center;
-orbitRadius = max(_bounds.radius * 2.2, 3.0);
-orbitHeight = max(_bounds.radius * 0.7, 1.2);
+orbitCenter = _boundingSphere.origin;
+orbitRadius = max(_boundingSphere.radius * 2.2, 3.0);
+orbitHeight = max(_boundingSphere.radius * 0.7, 1.2);
 orbitAngle = 40.0;
 orbitSpeed = 18.0;
 

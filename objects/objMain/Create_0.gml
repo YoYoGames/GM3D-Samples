@@ -13,6 +13,9 @@ samples = [
 	objSample_1_Animated,
 	objSample_2_Scene,
 	objSample_3_Forest,
+	objSample_4_Physics,
+	objSample_5_Vehicle,
+	objSample_6_FPS,
 ];
 
 // The current sample index

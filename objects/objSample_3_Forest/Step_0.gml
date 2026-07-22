@@ -1,19 +1,20 @@
-// Apply mouse-look while the right mouse button is held
-var _look = applyMouselook(camYaw, camPitch, sense);
-camYaw = _look.yawDegrees;
-camPitch = _look.pitchDegrees;
+// Apply mouselook while the right mouse button is held.
+if (mouse_check_button(mb_right))
+{
+	var _yawDelta = window_mouse_get_delta_x() * sense;
+	camComponent.updateMouselook(_yawDelta, window_mouse_get_delta_y() * sense, -85.0, 85.0);
+}
 
 // Gather movement input in camera-local space
 camPos = moveCam(
 	camPos,
-	camYaw,
-	camPitch,
+	camNode,
 	camSpeed,
 	fast
 );
 
-// Push the updated controller state into the scene camera node
-setCamera(camNode, camPos, camYaw, camPitch);
+// Push the updated controller position into the scene camera node.
+camNode.setLocalPosition(camPos);
 
 // Flush inherited scene updates after camera transforms
 event_inherited();

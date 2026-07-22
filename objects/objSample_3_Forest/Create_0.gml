@@ -12,8 +12,6 @@ sampleDesc = "Thousands of models drawn with GPU instancing";
 
 // Free-look camera state
 camPos = new GM3D_Vec3(0.0, 5.0, 150.0);
-camYaw = 180.0;
-camPitch = 8.0;
 camSpeed = 25.0;
 fast = 4.0;
 sense = 0.20;
@@ -21,7 +19,7 @@ sense = 0.20;
 // Create a camera node
 var _camera = createCamera(scene, "forestCamera");
 camNode = _camera.node;
-var _camComp = _camera.component;
+camComponent = _camera.component;
 
 // Create a directional light
 var _light = createDirLight(
@@ -35,7 +33,7 @@ var _light = createDirLight(
 var _env = createEnvVolume(
 	scene,
 	"forestEnv",
-	new GM3D_Vec3(40000.0, 40000.0, 40000.0),
+	new GM3D_Vec3(40000.0),
 	make_colour_rgb(30, 50, 35)
 );
 _env.component.setFogEnabled(true);
@@ -86,7 +84,7 @@ for (var _i = 0; _i < treeCount; ++_i)
 	}
 
 	_root.setLocalPosition(new GM3D_Vec3(_tx, 0.0, _tz));
-	_root.setLocalScale(new GM3D_Vec3(_scale, _scale, _scale));
+	_root.setLocalScale(new GM3D_Vec3(_scale));
 
 	var _rot = GM3D_Quaternion.fromAxisAngle(GM3D_Vec3.up(), degtorad(_yaw));
 	_root.setLocalRotation(_rot.normalizeSafe(0.000001));
@@ -112,12 +110,12 @@ for (var _i = 0; _i < foxCount; ++_i)
 	}
 
 	_root.setLocalPosition(new GM3D_Vec3(_tx, 0.0, _tz));
-	_root.setLocalScale(new GM3D_Vec3(_scale, _scale, _scale));
+	_root.setLocalScale(new GM3D_Vec3(_scale));
 
 	var _rot = GM3D_Quaternion.fromAxisAngle(GM3D_Vec3.up(), degtorad(_yaw));
 	_root.setLocalRotation(_rot.normalizeSafe(0.000001));
 
-	var _anim = findAnimComponent(_root);
+	var _anim = _root.findAnimationComponent();
 	if (_anim != undefined)
 	{
 		_anim.setEnabled(true);
@@ -127,6 +125,6 @@ for (var _i = 0; _i < foxCount; ++_i)
 	}
 }
 
-var _forward = getForwardVec(camYaw, camPitch);
+var _initialForward = new GM3D_Vec3(0.0, sin(degtorad(8.0)), cos(degtorad(8.0)));
 camNode.setLocalPosition(camPos);
-alignNode(camNode, _forward);
+camNode.setLocalRotation(GM3D_Quaternion.fromLookRotation(_initialForward));

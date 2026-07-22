@@ -63,6 +63,7 @@ change in future!
 - `getRenderWidth() : int32` - Gets fixed render-target width in pixels.
 - `getScreenRect() : array` - Gets viewport rectangle as normalized `[x, y, width, height]` in screen space.
 - `getTarget() : real` - Gets render target enum value.
+- `screenPointToRay(screenPosition : object) : any` - Returns `{ origin, direction }` for a normalized global screen position inside this camera's screen rect. Returns undefined for invalid positions or an invalid camera transform.
 - `setAlpha(alpha : real)` - Sets camera alpha clamped to [0, 1].
 - `setAspectRatio(aspectRatio : real)` - Sets aspect ratio.
 - `setEnabled(enabled : bool)` - Sets enabled state.
@@ -78,6 +79,8 @@ change in future!
 - `setRenderWidth(width : int32)` - Sets fixed render-target width in pixels.
 - `setScreenRect(rect : array)` - Sets normalized viewport rectangle from `[x, y, width, height]`.
 - `setTarget(target : real)` - Sets render target enum value.
+- `updateMouselook(yawDeltaDegrees : real, pitchDeltaDegrees : real, minPitchDegrees? : real, maxPitchDegrees? : real)` - Applies yaw and pitch deltas to the owning camera node. Pitch is unlimited when both optional limits are omitted or undefined. Supplying either limit clamps that side of pitch.
+- `worldToScreen(worldPosition : object) : any` - Returns a visible world position as a normalized global screen-space `GM3D_Vec3`. X and Y include this camera's screen rect, and Z is zero-to-one projection depth. Returns undefined when the point is outside the camera view.
 
 ### GM3D_DualQuaternion
 
@@ -145,6 +148,7 @@ change in future!
 - `copy(src : object) : object` - Copies source Euler and returns self.
 - `equals(rhs : object) : bool` - Compares Euler values for exact equality.
 - `set(x : real, y : real, z : real, order? : string) : object` - Sets Euler components in radians and returns self.
+- `setFromQuaternion(quaternion : object, order? : string) : object` - Sets Euler angles from a quaternion. Uses the current order when order is omitted.
 - `setOrder(order : string)` - Sets order.
 - `setX(x : real)` - Sets x in radians.
 - `setY(y : real)` - Sets y in radians.
@@ -171,7 +175,7 @@ change in future!
 - `setFogEnabled(enabled : bool)` - Sets whether fog override is enabled.
 - `setFogEnd(end : real)` - Sets the fog end distance in world units.
 - `setFogStart(start : real)` - Sets the fog start distance in world units.
-- `setSize(x : real, y : real, z : real)` - Sets AABB size (width, height, depth) in world units. The volume is centered on the node's world-space position.
+- `setSize(size : GM3D_Vec3)` - Sets AABB size in world units. The volume is centered on the node's world-space position.
 
 ### GM3D_LightComponent
 
@@ -430,14 +434,14 @@ change in future!
 **Properties:**
 
 - `isSkinned : bool` - True when the mesh contains skinning data.
+- `name : string` - The name of the mesh, populated from glTF import or empty string by default.
 - `primitiveType : int32` - Primitive type enum value used when drawing this mesh.
 - `vertexBuffer : object` - Handle object for the underlying vertex buffer resource.
 - `vertexFormat : int32` - Vertex format ID used by this mesh.
 
 **Methods:**
 
-- `getBoundingBoxMax() : object` - Gets the mesh bounding box maximum corner.
-- `getBoundingBoxMin() : object` - Gets the mesh bounding box minimum corner.
+- `getBoundingBox() : object` - Gets the mesh local-space axis-aligned bounding box, with `min` and `max` Vec3 fields.
 
 ### GM3D_MeshComponent
 
@@ -510,15 +514,15 @@ change in future!
 - `slerpQuaternions(a : object, b : object, t : real) : object` - Sets self to slerp(a, b, t) and returns self.
 - `toArray(target? : array, offset? : int32) : array` - Writes components to an array and returns that array.
 - `toAxisAngle() : array` - Returns axis-angle representation of self as `[axis : GM3D_Vec3, angleRadians : real]`.
-- `toEuler() : object` - Converts self to Euler angles.
+- `toEuler(order? : string) : object` - Returns a new Euler representation of this rotation. Defaults to XYZ order. Equivalent rotations can have different Euler angles.
 - `toJSON() : array` - Returns this quaternion as a JSON-compatible array.
 - `toMatrix() : object` - Converts self to a rotation matrix.
 
 **Static Methods:**
 
 - `fromAxisAngle(axis : object, angle : real) : object` - Creates a quaternion from axis-angle, where `angle` is in radians.
-- `fromEuler(x : real, y : real, z : real) : object` - Creates a quaternion from Euler angles in radians.
-- `fromLookRotation(forward : object, up : object) : object` - Creates a quaternion that looks in the forward direction using up as reference.
+- `fromEuler(x : real, y : real, z : real, order? : string) : object` - Creates a quaternion from Euler angles in radians. Defaults to XYZ order.
+- `fromLookRotation(forward : object, up? : object) : object` - Creates a normalized quaternion that looks in the forward direction. Uses world up when up is omitted and a stable fallback axis when up is degenerate or parallel to forward. Returns identity for a zero-length forward vector.
 - `fromMatrix(matrix : object) : object` - Creates a quaternion from a rotation matrix.
 - `fromToRotation(fromDir : object, toDir : object) : object` - Creates a quaternion representing rotation from fromDir to toDir.
 - `identity() : object` - Returns a new identity quaternion.
@@ -549,10 +553,14 @@ change in future!
 - `createEmpty() : any` - Creates a new empty scene.
 - `createNode(name? : string) : any` - Creates a new named node in this scene graph and returns a SceneNode wrapper.
 - `destroy()` - Releases the underlying scene graph immediately. Subsequent operations on this object will fail.
+- `forEachMaterial(callbackFn : func)` - Calls `callbackFn(material, context)` once for each registered material. `context.staticMeshCount` and `context.skinnedMeshCount` report the snapshot mesh component usage. Materials added or replaced during a callback are not visited.
+- `forEachNode(callbackFn : func)` - Calls `callbackFn(node)` once for each live node in stable scene slot order. Nodes created during a callback are not visited. Nodes destroyed during an earlier callback are skipped.
 - `freeze()` - Freezes scene state for rendering, flushing pending transform updates.
 - `getAnimation(nameOrIndex : any) : any` - Gets animation by name (string) or index (number).
 - `getAnimationNames() : array` - Gets animation names for valid scene animation references.
 - `getAnimations() : array` - Gets Animation objects for all valid scene animation references.
+- `getBoundingBox() : object` - Gets the world-space axis-aligned bounding box of all mesh geometry in this scene, with `min` and `max` Vec3 fields.
+- `getBoundingSphere() : object` - Gets the world-space bounding sphere of all mesh geometry in this scene, with `origin` Vec3 and `radius` fields.
 - `getMaterial(nameOrIndex : any) : any` - Gets a material by name (string) or slot index (number).
 - `getMaterialNames() : array` - Gets names for all valid scene material slots.
 - `getMaterials() : array` - Gets material objects for valid scene material slots.
@@ -574,9 +582,28 @@ change in future!
 
 **Methods:**
 
-- `addChild(child : object)` - Appends child under this node.
+- `addChild(child : object)` - Appends child as the last child of this node, moving it from its previous parent if it had one.
 - `addComponent(component : object)` - Adds a supported component type to this node.
-- `destroy()` - Destroys this node in the owning scene graph.
+- `destroy(recursive? : bool)` - Destroys this node. If recursive, its subtree is destroyed too; otherwise its children are reparented to this node's own parent.
+- `findAnimationComponent() : any` - Searches this node's subtree, including itself, in depth-first order for the first animation component, or returns undefined.
+- `findCameraComponent() : any` - Searches this node's subtree, including itself, in depth-first order for the first camera component, or returns undefined.
+- `findCharacterControllerComponent() : any` - Searches this node's subtree, including itself, in depth-first order for the first character controller component, or returns undefined.
+- `findEnvironmentVolumeComponent() : any` - Searches this node's subtree, including itself, in depth-first order for the first environment volume component, or returns undefined.
+- `findLightComponent() : any` - Searches this node's subtree, including itself, in depth-first order for the first light component, or returns undefined.
+- `findMeshComponent() : any` - Searches this node's subtree, including itself, in depth-first order for the first mesh component, or returns undefined.
+- `findNodeByName(name : string) : any` - Searches this node's subtree (including itself) for the first node with a matching name, or undefined if not found.
+- `findPhysicsBodyComponent() : any` - Searches this node's subtree, including itself, in depth-first order for the first physics body component, or returns undefined.
+- `findPhysicsConstraintComponent() : any` - Searches this node's subtree, including itself, in depth-first order for the first physics constraint component, or returns undefined.
+- `findPhysicsShapeComponent() : any` - Searches this node's subtree, including itself, in depth-first order for the first physics shape component, or returns undefined.
+- `findPhysicsVehicleAntiRollBarComponent() : any` - Searches this node's subtree, including itself, in depth-first order for the first vehicle anti-roll bar component, or returns undefined.
+- `findPhysicsVehicleComponent() : any` - Searches this node's subtree, including itself, in depth-first order for the first physics vehicle component, or returns undefined.
+- `findPhysicsVehicleDifferentialComponent() : any` - Searches this node's subtree, including itself, in depth-first order for the first vehicle differential component, or returns undefined.
+- `findPhysicsVehicleMotorcycleComponent() : any` - Searches this node's subtree, including itself, in depth-first order for the first vehicle motorcycle component, or returns undefined.
+- `findPhysicsVehiclePowertrainComponent() : any` - Searches this node's subtree, including itself, in depth-first order for the first vehicle powertrain component, or returns undefined.
+- `findPhysicsVehicleTrackedComponent() : any` - Searches this node's subtree, including itself, in depth-first order for the first vehicle tracked component, or returns undefined.
+- `findPhysicsVehicleWheelComponent() : any` - Searches this node's subtree, including itself, in depth-first order for the first vehicle wheel component, or returns undefined.
+- `findSkinnedMeshComponent() : any` - Searches this node's subtree, including itself, in depth-first order for the first skinned mesh component, or returns undefined.
+- `forEachNode(callbackFn : func)` - Calls `callbackFn` for this node and every node in its child tree recursively, in depth-first order. Nodes created or reparented during a callback are not visited. Nodes destroyed during an earlier callback are skipped.
 - `getAnimationComponent() : any` - Gets one animation component, or undefined when none exist.
 - `getAnimationComponents() : array` - Gets animation-component wrappers for this node.
 - `getCameraComponent() : any` - Gets one camera component, or undefined when none exist.
