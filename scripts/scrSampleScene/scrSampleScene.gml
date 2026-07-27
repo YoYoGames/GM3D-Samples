@@ -44,11 +44,15 @@ function assignShaders(_scene, _instanced = false)
 {
 	var _shStatic = _instanced ? shStaticInstanced : shStatic;
 	var _shAnimated = _instanced ? shAnimatedInstanced : shAnimated;
-	var _shaderContext = { _shStatic, _shAnimated };
+	var _shStaticShadow = _instanced ? shStaticInstancedShadow : shStaticShadow;
+	var _shAnimatedShadow = _instanced ? shAnimatedInstancedShadow : shAnimatedShadow;
+	var _shaderContext = { _shStatic, _shAnimated, _shStaticShadow, _shAnimatedShadow };
 
 	_scene.forEachMaterial(method(_shaderContext, function(_material, _context)
 	{
 		var _shader = (_context.skinnedMeshCount > 0) ? _shAnimated : _shStatic;
-		_material.setShader(_shader);
+		var _shadowShader = (_context.skinnedMeshCount > 0) ? _shAnimatedShadow : _shStaticShadow;
+		_material.setShader(GM3D_ERenderPass.Forward, _shader);
+		_material.setShader(GM3D_ERenderPass.Shadow, _shadowShader);
 	}));
 }

@@ -191,6 +191,10 @@ change in future!
 - `getIntensity() : real` - Gets unitless light-intensity multiplier.
 - `getOuterConeAngle() : real` - Gets outer cone angle in radians.
 - `getRange() : real` - Gets light range in world units (`0` means infinite).
+- `getShadowDistance() : real` - Gets the fixed directional shadow coverage distance in world units.
+- `getShadowEnabled() : bool` - Gets whether this directional light renders a shadow map.
+- `getShadowNormalOffset() : real` - Gets the vertex normal offset applied before directional shadow projection.
+- `getShadowResolution() : int32` - Gets directional shadow-map resolution in pixels.
 - `getType() : real` - Gets light type enum value.
 - `setColor(color : int32)` - Sets light color from packed integer (`0x00BBGGRR`).
 - `setEnabled(enabled : bool)` - Sets enabled state.
@@ -198,6 +202,10 @@ change in future!
 - `setIntensity(intensity : real)` - Sets unitless light-intensity multiplier, clamped to `>= 0`.
 - `setOuterConeAngle(angleRadians : real)` - Sets outer cone angle in radians.
 - `setRange(range : real)` - Sets light range in world units, clamped to `>= 0` (`0` means infinite).
+- `setShadowDistance(distance : real)` - Sets fixed directional shadow coverage distance in world units.
+- `setShadowEnabled(enabled : bool)` - Enables or disables directional shadow rendering.
+- `setShadowNormalOffset(offset : real)` - Sets the non-negative vertex normal offset used for directional shadow projection.
+- `setShadowResolution(resolution : int32)` - Sets directional shadow-map resolution in pixels.
 - `setType(type : real)` - Sets light type enum value.
 
 ### GM3D_Material
@@ -209,7 +217,7 @@ change in future!
 **Methods:**
 
 - `clone() : object` - Clones this material into a new independent material handle.
-- `destroy()` - Clears material state (uniforms, textures, pipeline/shader assignments).
+- `destroy()` - Clears this material.
 - `getAlphaTestEnable() : bool` - Gets alpha-test enable flag.
 - `getAlphaTestRef() : int32` - Gets alpha-test reference value.
 - `getBlendEnable() : bool` - Gets alpha blend enable flag.
@@ -231,7 +239,7 @@ change in future!
 - `getIntArray(name : string) : array` - Gets an int uniform array.
 - `getLightingEnable() : bool` - Gets per-material lighting-enable flag.
 - `getName() : string` - Gets the material name.
-- `getShader() : any` - Gets the assigned shader. Currently always returns undefined (shader-to-asset mapping is not yet implemented).
+- `getShader(pass : int32) : any` - Gets the shader assigned to a render pass, or undefined when unavailable.
 - `getStencilDepthFail() : int32` - Gets stencil op used when depth test fails after stencil pass.
 - `getStencilEnable() : bool` - Gets stencil-test enable flag.
 - `getStencilFail() : int32` - Gets stencil op used when stencil test fails.
@@ -240,7 +248,7 @@ change in future!
 - `getStencilReadMask() : int32` - Gets stencil read mask.
 - `getStencilRef() : int32` - Gets stencil reference value.
 - `getStencilWriteMask() : int32` - Gets stencil write mask.
-- `getTexture(name : string) : int32` - Gets the texture ID assigned to the named texture slot.
+- `getTexture(name : string) : int32` - Gets the texture ID assigned to the named texture binding.
 - `getZFunc() : int32` - Gets depth compare function enum value.
 - `getZTestEnable() : bool` - Gets depth-test enable flag.
 - `getZWriteEnable() : bool` - Gets depth-write enable flag.
@@ -261,7 +269,7 @@ change in future!
 - `setIntArray(name : string, values : array)` - Sets an int uniform array.
 - `setLightingEnable(enable : bool)` - Sets per-material lighting-enable flag.
 - `setName(name : string)` - Sets the material name.
-- `setShader(shader : any)` - Sets the shader used by this material.
+- `setShader(pass : int32, shader : any)` - Assigns a shader to a render pass. `GM3D_ERenderPass.Custom + N` assigns a user-defined pass. Pass values must be in `[0, 255]`. Passing undefined clears a non-forward pass or restores the default forward shader.
 - `setStencilDepthFail(stencilOp : int32)` - Sets stencil op used when depth test fails after stencil pass.
 - `setStencilEnable(enable : bool)` - Sets stencil-test enable flag.
 - `setStencilFail(stencilOp : int32)` - Sets stencil op used when stencil test fails.
@@ -270,7 +278,7 @@ change in future!
 - `setStencilReadMask(mask : int32)` - Sets stencil read mask.
 - `setStencilRef(ref : int32)` - Sets stencil reference value.
 - `setStencilWriteMask(mask : int32)` - Sets stencil write mask.
-- `setTexture(name : string, texture : any)` - Sets a named texture slot.
+- `setTexture(name : string, texture : any)` - Sets a named texture binding.
 - `setZFunc(func : int32)` - Sets depth compare function enum value.
 - `setZTestEnable(enable : bool)` - Sets depth-test enable flag.
 - `setZWriteEnable(enable : bool)` - Sets depth-write enable flag.
@@ -436,7 +444,7 @@ change in future!
 - `isSkinned : bool` - True when the mesh contains skinning data.
 - `name : string` - The name of the mesh, populated from glTF import or empty string by default.
 - `primitiveType : int32` - Primitive type enum value used when drawing this mesh.
-- `vertexBuffer : object` - Handle object for the underlying vertex buffer resource.
+- `vertexBuffer : object` - Handle object for this mesh's vertex buffer.
 - `vertexFormat : int32` - Vertex format ID used by this mesh.
 
 **Methods:**
@@ -452,9 +460,11 @@ change in future!
 **Methods:**
 
 - `getEnabled() : bool` - Gets enabled state.
+- `getFlags() : int32` - Gets the `GM3D_EMeshComponentFlags` bitmask. New components enable both shadow bits by default.
 - `getMaterial() : any` - Gets material reference.
 - `getMesh() : any` - Gets mesh reference.
 - `setEnabled(enabled : bool)` - Sets enabled state.
+- `setFlags(flags : int32)` - Sets the `GM3D_EMeshComponentFlags` bitmask. Unknown bits are rejected.
 - `setMaterial(material : object)` - Sets material reference.
 
 ### GM3D_Quaternion
@@ -543,7 +553,7 @@ change in future!
 **Properties:**
 
 - `animationCount : int32` - Gets current number of animation entries in the scene.
-- `materialCount : int32` - Gets current number of material slots in the scene.
+- `materialCount : int32` - Gets current number of materials in the scene.
 - `nodeCount : int32` - Gets current number of nodes in the scene graph.
 - `path : string` - Gets the file path this scene was loaded from, or an empty string for scenes not loaded from a file.
 
@@ -552,24 +562,24 @@ change in future!
 - `applyAnimation(nameOrIndexOrStruct : any, time : real)` - Applies animation at a specific time in seconds.
 - `createEmpty() : any` - Creates a new empty scene.
 - `createNode(name? : string) : any` - Creates a new named node in this scene graph and returns a SceneNode wrapper.
-- `destroy()` - Releases the underlying scene graph immediately. Subsequent operations on this object will fail.
-- `forEachMaterial(callbackFn : func)` - Calls `callbackFn(material, context)` once for each registered material. `context.staticMeshCount` and `context.skinnedMeshCount` report the snapshot mesh component usage. Materials added or replaced during a callback are not visited.
-- `forEachNode(callbackFn : func)` - Calls `callbackFn(node)` once for each live node in stable scene slot order. Nodes created during a callback are not visited. Nodes destroyed during an earlier callback are skipped.
-- `freeze()` - Freezes scene state for rendering, flushing pending transform updates.
+- `destroy()` - Destroys this scene immediately. Subsequent operations on this object fail.
+- `forEachMaterial(callbackFn : func)` - Calls `callbackFn(material, context)` once for each material. `context.staticMeshCount` and `context.skinnedMeshCount` report mesh-component counts. Materials added or replaced during a callback are not visited.
+- `forEachNode(callbackFn : func)` - Calls `callbackFn(node)` once for each live node in stable order. Nodes created during a callback are not visited. Nodes destroyed during an earlier callback are skipped.
+- `freeze()` - Uploads scene meshes to GPU memory, preparing the scene for faster rendering.
 - `getAnimation(nameOrIndex : any) : any` - Gets animation by name (string) or index (number).
 - `getAnimationNames() : array` - Gets animation names for valid scene animation references.
 - `getAnimations() : array` - Gets Animation objects for all valid scene animation references.
 - `getBoundingBox() : object` - Gets the world-space axis-aligned bounding box of all mesh geometry in this scene, with `min` and `max` Vec3 fields.
 - `getBoundingSphere() : object` - Gets the world-space bounding sphere of all mesh geometry in this scene, with `origin` Vec3 and `radius` fields.
-- `getMaterial(nameOrIndex : any) : any` - Gets a material by name (string) or slot index (number).
-- `getMaterialNames() : array` - Gets names for all valid scene material slots.
-- `getMaterials() : array` - Gets material objects for valid scene material slots.
-- `getNode(nameOrIndex : any) : any` - Gets a node by name (string) or node slot index (number).
-- `getNodeNames() : array` - Gets names for all valid node slots.
-- `getNodes() : array` - Gets all valid node slots as SceneNode objects.
+- `getMaterial(nameOrIndex : any) : any` - Gets a material by name (string) or index (number).
+- `getMaterialNames() : array` - Gets names for all valid scene materials.
+- `getMaterials() : array` - Gets all valid scene materials.
+- `getNode(nameOrIndex : any) : any` - Gets a node by name (string) or index (number).
+- `getNodeNames() : array` - Gets names for all valid scene nodes.
+- `getNodes() : array` - Gets all valid scene nodes as SceneNode objects.
 - `hasAnimation(nameOrIndexOrStruct : any) : bool` - Tests whether an animation exists on this scene.
-- `loadGltf(path : string) : any` - Loads a glTF file from disk and returns a new Scene, or undefined on failure. Reuses a cached scene if one exists for that path.
-- `setMaterial(nameOrIndex : any, material : object)` - Replaces a scene material by name (string) or slot index (number).
+- `loadGltf(path : string) : any` - Loads a glTF file from disk and returns a new Scene, or undefined on failure.
+- `setMaterial(nameOrIndex : any, material : object)` - Replaces a scene material by name (string) or index (number).
 - `spawnInto(destScene : object, parentNode : any) : object` - Spawns this scene into destScene under parentNode (or the scene root when undefined), and returns the root SceneNode of the spawned hierarchy.
 - `update(deltaSeconds? : real)` - Advances animation components and scene-graph state by deltaSeconds. Defaults to 0 when omitted.
 
@@ -663,9 +673,11 @@ change in future!
 **Methods:**
 
 - `getEnabled() : bool` - Gets enabled state.
+- `getFlags() : int32` - Gets the `GM3D_EMeshComponentFlags` bitmask. New components enable both shadow bits by default.
 - `getMaterial() : any` - Gets material reference.
 - `getMesh() : any` - Gets mesh reference.
 - `setEnabled(enabled : bool)` - Sets enabled state.
+- `setFlags(flags : int32)` - Sets the `GM3D_EMeshComponentFlags` bitmask. Unknown bits are rejected.
 - `setMaterial(material : object)` - Sets material reference.
 
 ### GM3D_Texture
@@ -1025,7 +1037,7 @@ change in future!
 - `getCollisionSubGroup() : real` - Gets collision sub-group ID within the body's collision group.
 - `setCollisionSubGroup(subGroup : real)` - Sets collision sub-group ID within the body's collision group.
 - `addContactCallback(callbackFn : func, eventMask? : int32) : int32` - Registers a per-body contact callback and returns listener ID. `eventMask` defaults to all contact events.
-- `removeContactCallback(listenerId : int32) : bool` - Unregisters a previously registered callback ID.
+- `removeContactCallback(listenerId : int32) : bool` - Removes the callback identified by listenerId.
 - `clearContactCallbacks()` - Removes all contact callbacks for this body.
 - `setContactCallbacksEnabled(enabled : bool)` - Enables or disables callback dispatch for this body.
 
@@ -1125,8 +1137,8 @@ change in future!
 - `setCharacterPadding(padding : real)` - Sets capsule skin width in metres.
 - `getPenetrationRecoverySpeed() : real` - Gets penetration recovery fraction per simulation step (`0` none, `1` full).
 - `setPenetrationRecoverySpeed(speed : real)` - Sets penetration recovery fraction per simulation step.
-- `getEnhancedInternalEdgeRemoval() : bool` - Gets whether enhanced internal-edge handling is enabled.
-- `setEnhancedInternalEdgeRemoval(enabled : bool)` - Enables or disables enhanced internal-edge handling.
+- `getEnhancedInternalEdgeRemoval() : bool` - Gets whether enhanced edge removal is enabled.
+- `setEnhancedInternalEdgeRemoval(enabled : bool)` - Enables or disables enhanced edge removal.
 - `getSupportingVolumePlaneOffset() : real` - Gets supporting-volume plane offset in metres from capsule base.
 - `setSupportingVolumePlaneOffset(offset : real)` - Sets supporting-volume plane offset in metres from capsule base.
 - `getCanPushDynamicBodies() : bool` - Gets whether the character can push dynamic bodies.
@@ -1216,9 +1228,9 @@ change in future!
 - `getShiftDownRPM() : real` - Gets automatic downshift RPM threshold.
 - `setShiftDownRPM(rpm : real)` - Sets automatic downshift RPM threshold.
 - `getGearCount() : real` - Gets active forward-gear count.
-- `setGearCount(count : int32)` - Sets active gear count. Must be > 0 and not exceed the internal gear ratio slot count.
+- `setGearCount(count : int32)` - Sets active forward-gear count.
 - `getGearRatio(gearIndex : int32) : real` - Gets unitless forward gear ratio at `gearIndex`.
-- `setGearRatio(gearIndex : int32, ratio : real)` - Sets unitless forward gear ratio for one active gear slot.
+- `setGearRatio(gearIndex : int32, ratio : real)` - Sets unitless forward gear ratio at `gearIndex`.
 - `getReverseGearRatio() : real` - Gets unitless reverse gear ratio (typically negative).
 - `setReverseGearRatio(ratio : real)` - Sets unitless reverse gear ratio.
 - `getFinalDriveRatio() : real` - Gets unitless final-drive ratio.
@@ -1391,7 +1403,7 @@ change in future!
 - `syncScene()` - Synchronizes scene physics state.
 - `addTree(root : object)` - Registers `root` and all descendants as bodies when eligible.
 - `removeNode(node : object) : bool` - Removes a node body from the world. Fails for wheel nodes used by active vehicles.
-- `rebuildNode(node : object) : bool` - Rebuilds one registered body from current component data.
+- `rebuildNode(node : object) : bool` - Rebuilds a node body.
 - `step(dt : real)` - Advances simulation by `dt` seconds and dispatches queued body contact callbacks.
 - `interpolateForRender()` - Interpolates physics transforms for rendering.
 - `restoreSimulationPositions()` - Restores transforms to last simulation state.
@@ -1418,9 +1430,9 @@ change in future!
 - `getBodyPosition(node : object) : object` - Gets body world position in world units.
 - `getBodyRotation(node : object) : object` - Gets body world rotation as a quaternion.
 - `setBodyPositionRotation(node : object, position : object, rotation : object, activate : bool)` - Sets body world transform (`position` in world units, `rotation` quaternion).
-- `activateBody(node : object)` - Calls the corresponding physics API.
-- `deactivateBody(node : object)` - Calls the corresponding physics API.
-- `isBodyActive(node : object) : bool` - Checks whether BodyActive.
+- `activateBody(node : object)` - Activates a body.
+- `deactivateBody(node : object)` - Deactivates a body.
+- `isBodyActive(node : object) : bool` - Gets whether a body is active.
 - `setBodyFriction(node : object, friction : real)` - Sets unitless body friction coefficient (`[0, 1]`).
 - `getBodyFriction(node : object) : real` - Gets unitless body friction coefficient.
 - `setBodyRestitution(node : object, restitution : real)` - Sets unitless body restitution coefficient (`[0, 1]`).
@@ -1439,12 +1451,12 @@ change in future!
 - `setIsSensor(node : object, isSensor : bool)` - Enables or disables sensor (overlap-only) behavior.
 - `setGravity(gravity : object)` - Sets world gravity vector in `m/s^2`.
 - `getGravity() : object` - Gets world gravity vector in `m/s^2`.
-- `addConstraint(constraint : object) : bool` - Registers a constraint component and builds a runtime constraint.
+- `addConstraint(constraint : object) : bool` - Adds a constraint component.
 - `createPointConstraintBetween(nodeA : object, nodeB : object, localPivotA : object, localPivotB : object) : object` - Creates a point constraint using local-space pivots on both bodies.
 - `createDistanceConstraintBetween(nodeA : object, nodeB : object, localPivotA : object, localPivotB : object) : object` - Creates a distance constraint from local-space pivots. Distance limits are world-unit distances.
 - `createHingeConstraintBetween(nodeA : object, nodeB : object, localPivotA : object, localPivotB : object, localAxisA : object, localNormalA : object) : object` - Creates a hinge constraint from local-space pivots and hinge frame axes.
 - `createSliderConstraintBetween(nodeA : object, nodeB : object, localPivotA : object, localPivotB : object, localAxisA : object) : object` - Creates a slider constraint from local-space pivots and slider axis.
-- `removeConstraint(constraint : object) : bool` - Removes a runtime constraint.
+- `removeConstraint(constraint : object) : bool` - Removes a constraint.
 - `setConstraintEnabled(constraint : object, enabled : bool)` - Enables or disables solver participation for a constraint.
 - `setConstraintLimits(constraint : object, minVal : real, maxVal : real) : bool` - Sets constraint limits (hinge radians, slider metres, distance metres).
 - `setConstraintMotorEnabled(constraint : object, enabled : bool) : bool` - Enables or disables constraint motor drive.
@@ -1458,17 +1470,17 @@ change in future!
 - `addCharacter(node : object)` - Registers a character controller for `node`.
 - `removeCharacter(node : object) : bool` - Removes the character controller for `node`.
 - `setCharacterVelocity(node : object, velocity : object)` - Sets the commanded character velocity in `m/s` for the next physics step.
-- `getCharacterVelocity(node : object) : object` - Gets the resolved character velocity in `m/s` from the last completed physics step (after collision and gravity response).
+- `getCharacterVelocity(node : object) : object` - Gets character velocity in `m/s` from the last completed physics step.
 - `getCharacterGroundState(node : object) : real` - Gets character ground state (`GM3D_ECharacterGroundState`).
 - `getCharacterGroundNormal(node : object) : object` - Gets world-space ground normal under the character.
-- `getCharacterGroundNode(node : object) : any` - Gets scene node currently supporting the character, or undefined.
+- `getCharacterGroundNode(node : object) : any` - Gets the scene node supporting the character, or undefined.
 - `setCharacterShape(node : object, radius : real, halfHeight : real, maxPenetrationDepth : real) : bool` - Sets capsule radius/half-height in world units and max penetration depth in world units.
 - `characterJump(node : object, jumpSpeed : real) : bool` - Applies jump launch speed in `m/s` along world up.
 - `setCharacterStickToGroundEnabled(node : object, enabled : bool)` - Enables or disables stick-to-ground behavior.
 - `getCharacterContacts(node : object) : array` - Gets current solid character contacts.
 - `addVehicle(vehicle : object)` - Registers a vehicle from a configured vehicle component.
-- `removeVehicle(vehicle : object) : bool` - Removes a registered vehicle.
-- `rebuildVehicle(vehicle : object) : bool` - Rebuilds a registered vehicle from current component settings.
+- `removeVehicle(vehicle : object) : bool` - Removes a vehicle.
+- `rebuildVehicle(vehicle : object) : bool` - Rebuilds a vehicle.
 - `setVehicleInput(vehicle : object, throttle : real, steering : real, brake : real, handBrake : real)` - Sets wheeled/motorcycle input. throttle/steering must be in [-1,1], brake/handBrake in [0,1].
 - `setTrackedVehicleInput(vehicle : object, forward : real, leftRatio : real, rightRatio : real, brake : real) : bool` - Sets tracked vehicle input. forward/leftRatio/rightRatio in [-1,1], leftRatio/rightRatio non-zero, brake in [0,1].
 - `setVehicleTransmissionMode(vehicle : object, automatic : bool)` - Enables or disables automatic transmission mode.
@@ -1479,7 +1491,7 @@ change in future!
 - `getVehicleSpeedMPS(vehicle : object) : real` - Gets chassis forward speed in `m/s`.
 - `getVehicleEngineRPM(vehicle : object) : real` - Gets engine speed in RPM.
 - `getVehicleCurrentGear(vehicle : object) : int32` - Gets current transmission gear index.
-- `getVehicleWheelCount(vehicle : object) : real` - Gets number of wheels in the built vehicle.
+- `getVehicleWheelCount(vehicle : object) : real` - Gets number of wheels in a vehicle.
 - `getVehicleWheelState(vehicle : object, wheelIndex : int32) : any` - Gets per-wheel state (steer angle radians, angular velocity `rad/s`, suspension length metres, impulses `N*s`).
 - `getVehicleTrackState(vehicle : object, side : int32) : any` - Gets per-track state (track angular velocity `rad/s`, brake input normalized).
 - `setVehicleWheelAngularVelocity(vehicle : object, wheelIndex : int32, omega : real) : bool` - Sets wheel angular velocity in rad/s.
@@ -1514,6 +1526,17 @@ change in future!
 - `Directional = 0` - Infinite directional light with parallel rays.
 - `Point = 1` - Omnidirectional point light from a position.
 - `Spot = 2` - Cone-shaped spotlight.
+
+### GM3D_EMeshComponentFlags
+
+- `CastShadows = 1` - Contributes component geometry to directional shadow maps.
+- `ReceiveShadows = 2` - Applies directional shadow-map visibility while shading.
+
+### GM3D_ERenderPass
+
+- `Shadow = 0` - Renders shadow-casting geometry into shadow maps.
+- `Forward = 1` - Renders scene geometry.
+- `Custom = 2` - Base value for user-defined passes. Add an integer that keeps the resulting pass value in `[0, 255]`, for example `GM3D_ERenderPass.Custom + 10`.
 
 ### GM3D_EPhysicsMotionType
 

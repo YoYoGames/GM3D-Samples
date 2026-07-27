@@ -49,6 +49,10 @@ function createDirLight(_scene, _name, _direction, _color)
 
 	_component.setType(GM3D_ELightType.Directional);
 	_component.setColor(_color);
+	_component.setShadowEnabled(true);
+	_component.setShadowResolution(2048);
+	_component.setShadowDistance(20.0);
+	_component.setShadowNormalOffset(0.05);
 
 	_node.setLocalRotation(GM3D_Quaternion.fromLookRotation(_direction));
 
