@@ -20,7 +20,14 @@
 /// @self objSample
 function loadScene(_fileName)
 {
-	var _filePath = working_directory + _fileName;
+	var _filePath;
+	if(file_exists(_fileName)) {
+		_filePath = _fileName;
+	} else if(file_exists(working_directory +  _fileName)) {
+		_filePath = working_directory +  _fileName;
+	} else {
+		return undefined;
+	}
 	var _scene = GM3D_Scene.loadGltf(_filePath);
 	if (_scene == undefined)
 	{
