@@ -270,3 +270,32 @@ function sampleSpawnCoinPickup(
 		body : _body,
 	};
 }
+
+/// @func sampleSetSubtreeMeshesEnabled(_root, _enabled)
+///
+/// @desc Enables or disables all mesh and skinned-mesh components in a node's
+/// subtree. Used to hide/show a spawned visual root, since SceneNode has no
+/// direct visibility toggle.
+///
+/// @param {Struct.GM3D_SceneNode} _root Root node of the subtree to toggle.
+/// @param {Bool} _enabled Whether meshes in the subtree should render.
+function sampleSetSubtreeMeshesEnabled(_root, _enabled)
+{
+	// Anonymous functions here do not capture enclosing locals, so bind the
+	// flag onto a struct and pass it as the callback's self context instead.
+	var _context = { enabled : _enabled };
+	_root.forEachNode(method(_context, function (_node)
+	{
+		var _meshComps = _node.getMeshComponents();
+		for (var _i = 0; _i < array_length(_meshComps); _i++)
+		{
+			_meshComps[_i].setEnabled(enabled);
+		}
+
+		var _skinnedMeshComp = _node.getSkinnedMeshComponent();
+		if (_skinnedMeshComp != undefined)
+		{
+			_skinnedMeshComp.setEnabled(enabled);
+		}
+	}));
+}

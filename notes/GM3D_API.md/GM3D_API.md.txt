@@ -239,7 +239,7 @@ change in future!
 - `getIntArray(name : string) : array` - Gets an int uniform array.
 - `getLightingEnable() : bool` - Gets per-material lighting-enable flag.
 - `getName() : string` - Gets the material name.
-- `getShader(pass : int32) : any` - Gets the shader assigned to a render pass, or undefined when unavailable.
+- `getShader(pass : int32) : any` - Always returns undefined today; shader resources don't expose a reverse mapping back to their asset reference.
 - `getStencilDepthFail() : int32` - Gets stencil op used when depth test fails after stencil pass.
 - `getStencilEnable() : bool` - Gets stencil-test enable flag.
 - `getStencilFail() : int32` - Gets stencil op used when stencil test fails.
@@ -1050,7 +1050,7 @@ change in future!
 **Methods:**
 
 - `getShapeType() : real` - Gets shape type (`GM3D_EPhysicsShapeType`).
-- `setShapeType(shapeType : int32)` - Sets shape type when `shapeType` is in `[0, 5]`.
+- `setShapeType(shapeType : int32)` - Sets shape type when `shapeType` is in `[0, 7]`.
 - `getHalfExtents() : object` - Gets shape dimensions in world units as `GM3D_Vec3` (box: xyz half-extents, sphere/capsule/cylinder: x radius, y half-height).
 - `setHalfExtents(halfExtents : object)` - Sets shape dimensions in world units from `GM3D_Vec3`.
 - `getLocalOffset() : object` - Gets local shape offset in world units as `GM3D_Vec3`.
@@ -1063,6 +1063,8 @@ change in future!
 - `setRestitution(restitution : real)` - Sets unitless restitution (bounciness) coefficient in `[0, 1]`.
 - `getSubshapeLayer() : real` - Gets sub-shape layer tag used to identify this shape within a compound body.
 - `setSubshapeLayer(layer : int32)` - Sets sub-shape layer tag used to identify this shape within a compound body.
+- `getTerrainHeightSource() : any` - Gets the `GM3D_Terrain` used for `HeightField` shape collision, or undefined if unset.
+- `setTerrainHeightSource(terrain : object)` - Sets the `GM3D_Terrain` used for `HeightField` shape collision. Required when `shapeType` is `HeightField`; the terrain must have equal width/depth sample counts, and the owning body must use `Static` motion type.
 
 ### GM3D_PhysicsConstraintComponent
 
@@ -1504,6 +1506,70 @@ change in future!
 - `getDebugDrawEnabled() : bool` - Gets whether physics debug rendering is enabled for this world.
 - `destroy()` - Destroys the PhysicsWorld instance.
 
+### GM3D_Terrain
+
+**Constructor:**
+
+`new GM3D_Terrain(heightmapSprite : sprite_asset, heightmapSubimg : int32, size : GM3D_Vec3)`
+
+**Properties:**
+
+- `widthSamples : int32` - Gets the number of height samples along the X axis (read-only).
+- `depthSamples : int32` - Gets the number of height samples along the Z axis (read-only).
+- `heightOffset : real` - Gets the vertical offset applied to all heights.
+- `layers : array` - Gets a 5-element array of `GM3D_TerrainLayer` objects, one per splatmap-blended material layer.
+
+**Methods:**
+
+- `getHeightAt(localX : real, localZ : real) : real` - Returns interpolated height at the given local X/Z position (already scaled by `size.y`).
+- `getSplatmap() : any` - Gets the splatmap texture.
+- `setSplatmap(texture : any)` - Sets the splatmap texture. Accepts a texture ID or a value from `sprite_get_texture()`.
+- `getColormap() : any` - Gets the colormap texture.
+- `setColormap(texture : any)` - Sets the colormap texture. Accepts a texture ID or a value from `sprite_get_texture()`.
+- `getShader(pass : int32) : any` - Always returns undefined today; shader resources don't expose a reverse mapping back to their asset reference.
+- `setShader(pass : int32, shader : any)` - Assigns a custom shader (an ordinary GameMaker shader asset, written in GLSL ES like any other custom shader) to the terrain's `Forward` or `Shadow` render pass. Passing undefined restores that pass's built-in default terrain shader (unlike `GM3D_Material.setShader`, this also restores the default on `Shadow`, rather than clearing the pass and disabling shadow casting). See "Custom terrain shaders" below for the uniform contract a replacement shader must satisfy.
+
+
+### GM3D_TerrainLayer
+
+**Methods:**
+
+- `getEnabled() : bool` - Gets whether this layer is blended in (layer 0 is always blended).
+- `setEnabled(enabled : bool)` - Sets whether this layer is blended in.
+- `getBaseColorTexture() : any` - Gets the layer's albedo texture.
+- `setBaseColorTexture(texture : any)` - Sets the layer's albedo texture. Accepts a texture ID or a value from `sprite_get_texture()`.
+- `getNormalTexture() : any` - Gets the layer's normal map texture.
+- `setNormalTexture(texture : any)` - Sets the layer's normal map texture. Accepts a texture ID or a value from `sprite_get_texture()`.
+- `getNormalScale() : real` - Gets the normal map strength multiplier.
+- `setNormalScale(scale : real)` - Sets the normal map strength multiplier.
+- `getTextureOffset() : object` - Gets how far this layer's texture is shifted, in meters, as a `GM3D_Vec2` (X and Z axes).
+- `setTextureOffset(offset : object)` - Sets how far this layer's texture is shifted, in meters, as a `GM3D_Vec2` (X and Z axes). Independent of `textureRepeat`: an offset of `1.0` always shifts the texture by 1 meter in world space, regardless of the tiling density.
+- `getTextureRepeat() : object` - Gets how many times this layer's texture repeats per meter, as a `GM3D_Vec2` (X and Z axes).
+- `setTextureRepeat(repeat : object)` - Sets how many times this layer's texture repeats per meter, as a `GM3D_Vec2` (X and Z axes). `1.0` repeats the texture once per meter, `0.5` once every 2 meters, `2.0` twice per meter. Unlike a raw UV scale, this stays visually consistent regardless of the terrain's size.
+- `getUvRotation() : real` - Gets the UV rotation in radians.
+- `setUvRotation(rotation : real)` - Sets the UV rotation in radians.
+
+### GM3D_TerrainComponent
+
+**Constructor:**
+
+`new GM3D_TerrainComponent(terrain : object)`
+
+**Methods:**
+
+- `getHeightAtWorld(worldX : real, worldZ : real) : real` - Returns interpolated terrain height in world space at the given world X/Z position, accounting for the owning node's entire transform (position, scale, and rotation) -- unlike `GM3D_Terrain.getHeightAt`, which is purely in the terrain resource's own local space. Exact under translation, non-uniform scale, and yaw rotation; an approximation under pitch/roll tilt (which doesn't have a single well-defined height per world XZ column in the first place).
+
+**Future Methods (deferred until mesh generation complete):**
+
+- `getEnabled() : bool` - Gets enabled state.
+- `setEnabled(enabled : bool)` - Sets enabled state.
+- `getTerrain() : object` - Gets the terrain resource.
+- `setTerrain(terrain : object)` - Swaps terrain asset at runtime.
+- `getCastShadows() : bool` - Gets whether terrain casts shadows.
+- `setCastShadows(enabled : bool)` - Sets shadow casting behavior.
+- `getMaterial() : object` - Gets the underlying terrain material for shader/texture overrides.
+- `heightAt(sampleX : int32, sampleZ : int32) : real` - Queries height at a grid sample.
+
 ## Enums
 
 ### GM3D_ECameraProjection
@@ -1553,6 +1619,7 @@ change in future!
 - `Mesh = 4` - Enum value.
 - `ConvexHull = 5` - Enum value.
 - `ConvexDecomposition = 6` - Enum value.
+- `HeightField = 7` - Enum value. Requires `setTerrainHeightSource(terrain)` and a `Static` motion type body.
 
 ### GM3D_EPhysicsLayer
 

@@ -16,6 +16,7 @@ samples = [
 	objSample_4_Physics,
 	objSample_5_Vehicle,
 	objSample_6_FPS,
+	objSample_7_Terrain,
 ];
 
 // The current sample index
@@ -23,9 +24,26 @@ sampleIdx = 0;
 
 // Load UI fonts
 var _fontPath = working_directory + "Kenney Future.ttf";
-fontLarge = font_add(_fontPath, 30, false, false, 32, 126);
-fontMedium = font_add(_fontPath, 22, false, false, 32, 126);
-fontSmall = font_add(_fontPath, 18, false, false, 32, 126);
+fontLarge = -1;
+fontMedium = -1;
+fontSmall = -1;
+
+if (file_exists(_fontPath))
+{
+	try
+	{
+		fontLarge = font_add(_fontPath, 30, false, false, 32, 126);
+		fontMedium = font_add(_fontPath, 22, false, false, 32, 126);
+		fontSmall = font_add(_fontPath, 18, false, false, 32, 126);
+	}
+	catch (_e)
+	{
+		// Font loading failed, will use default rendering
+		fontLarge = -1;
+		fontMedium = -1;
+		fontSmall = -1;
+	}
+}
 
 // Create buttons for switching between samples
 btnLeft = createNavButton(-1, sprArrowBasicW);

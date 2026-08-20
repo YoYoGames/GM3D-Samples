@@ -7,7 +7,18 @@ var _halignPrev = draw_get_halign();
 var _valignPrev = draw_get_valign();
 var _colorPrev = draw_get_color();
 var _alphaPrev = draw_get_alpha();
-var _fontPrev = draw_get_font();
+var _fontPrev = undefined;
+try
+{
+	_fontPrev = draw_get_font();
+}
+catch (_e)
+{
+	_fontPrev = undefined;
+}
+
+// Check if fonts are valid (skip setting if not)
+var _useFonts = (fontLarge >= 0) && (fontMedium >= 0) && (fontSmall >= 0);
 
 // Get current sample info
 var _sample = instance_find(objSample, 0);
@@ -28,10 +39,10 @@ draw_set_color(c_white);
 draw_set_halign(fa_center);
 draw_set_valign(fa_top);
 
-draw_set_font(fontLarge);
+if (_useFonts) draw_set_font(fontLarge);
 draw_text(_centerX, _headerPadT, "GM3D Sample");
 
-draw_set_font(fontSmall);
+if (_useFonts) draw_set_font(fontSmall);
 draw_text(_centerX, _headerPadT + 38, _desc);
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -49,20 +60,20 @@ draw_set_color(c_white);
 draw_set_halign(fa_center);
 draw_set_valign(fa_middle);
 
-draw_set_font(fontMedium);
+if (_useFonts) draw_set_font(fontMedium);
 draw_text(
 	_centerX,
 	_guiHeight - 80,
 	string(sampleIdx + 1) + " / " + string(array_length(samples))
 );
 
-draw_set_font(fontSmall);
+if (_useFonts) draw_set_font(fontSmall);
 draw_text(_centerX, _guiHeight - 50, _title);
 
 ////////////////////////////////////////////////////////////////////////////////
 // FPS counter
 
-draw_set_font(fontSmall);
+if (_useFonts) draw_set_font(fontSmall);
 draw_set_halign(fa_right);
 draw_set_valign(fa_top);
 draw_set_color(make_color_rgb(180, 190, 200));
@@ -73,4 +84,14 @@ draw_set_halign(_halignPrev);
 draw_set_valign(_valignPrev);
 draw_set_color(_colorPrev);
 draw_set_alpha(_alphaPrev);
-draw_set_font(_fontPrev);
+if (_fontPrev != undefined && _useFonts)
+{
+	try
+	{
+		draw_set_font(_fontPrev);
+	}
+	catch (_e)
+	{
+		// Silently ignore font restore errors
+	}
+}
