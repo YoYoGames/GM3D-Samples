@@ -115,6 +115,13 @@ var _runHeld = false;
 // Handle character movement (WASD, Space, Shift for walk) when not in vehicle.
 if (!inVehicle)
 {
+	// Clear vehicle input while the character is on foot.
+	carThrottle = 0.0;
+	carSteering = 0.0;
+	carBrake = 0.0;
+	carHandBrake = 0.0;
+	physicsWorld.setVehicleInput(carVehicle, 0.0, 0.0, 0.0, 0.0);
+
 	var _prevGroundState = playerGroundState;
 	var _isGrounded =
 		(_prevGroundState == GM3D_ECharacterGroundState.OnGround)
@@ -277,7 +284,23 @@ else
 	}
 	else if (_moveLenSq > 0.000001)
 	{
-		_followForward = _moveDir;
+		// Keep the camera behind forward movement, but do not turn it around
+		// while the character is walking backwards toward the camera.
+		var _cameraForwardForFollow = camNode.getLocalForward();
+		var _cameraViewPlanar = new GM3D_Vec3(
+			-_cameraForwardForFollow.x,
+			0.0,
+			-_cameraForwardForFollow.z
+		);
+		if (_cameraViewPlanar.lengthSq() > 0.000001)
+		{
+			_cameraViewPlanar.normalize();
+			var _movementViewDot = _moveDir.dot(_cameraViewPlanar);
+			if (_movementViewDot > 0.1)
+			{
+				_followForward = _moveDir;
+			}
+		}
 	}
 
 	if (_followForward != undefined)

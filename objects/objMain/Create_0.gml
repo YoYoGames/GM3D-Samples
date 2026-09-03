@@ -17,6 +17,7 @@ samples = [
 	objSample_5_Vehicle,
 	objSample_6_FPS,
 	objSample_7_Terrain,
+	objSample_8_Ragdoll,
 ];
 
 // The current sample index

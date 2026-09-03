@@ -1502,9 +1502,104 @@ change in future!
 - `setVehicleClutch(vehicle : object, engagement : real) : bool` - Sets normalized clutch engagement in `[0, 1]`.
 - `setVehicleEngineRunning(vehicle : object, running : bool) : bool` - Enables or disables engine torque generation.
 - `setVehicleCollisionTester(vehicle : object, testerType : int32, radius : real, convexRadiusFraction : real) : bool` - Sets wheel collision tester. `radius` is in world units and `convexRadiusFraction` is unitless `(0, 1)` for cylinder casts.
-- `setDebugDrawEnabled(enabled : bool)` - Enables or disables physics debug rendering for this world.
-- `getDebugDrawEnabled() : bool` - Gets whether physics debug rendering is enabled for this world.
-- `destroy()` - Destroys the PhysicsWorld instance.
+- `addRagdoll(rootNode : object, skinnedMeshRoot : object) : bool` - Adds a ragdoll.
+- `removeRagdoll(rootNode : object)` - Removes a ragdoll.
+- `setRagdollState(rootNode : object, state : int32, blendDuration? : real, boneIndices? : array) : bool` - Sets ragdoll state.
+- `getRagdollState(rootNode : object) : real` - Gets ragdoll state.
+- `setDebugDrawEnabled(enabled : bool)` - Enables or disables debug draw.
+- `setDebugDrawZTestEnable(zTestEnable : bool)` - Enables or disables depth testing for debug draw.
+- `getDebugDrawEnabled() : bool` - Gets debug draw state.
+- `getDebugDrawZTestEnable() : bool` - Gets depth-test state for debug draw.
+- `destroy()` - Destroys this world.
+
+### GM3D_RagdollBone
+
+**Constructor:**
+
+`new GM3D_RagdollBone()`
+
+**Methods:**
+
+- `getName() : string` - Gets bone name.
+- `setName(name : string)` - Sets bone name.
+- `getParentBoneIndex() : real` - Gets parent bone index, or `-1` for the root bone.
+- `setParentBoneIndex(parentBoneIndex : int32)` - Sets parent bone index.
+- `getShapeType() : real` - Gets bone shape type (`GM3D_EPhysicsShapeType`).
+- `setShapeType(shapeType : int32)` - Sets bone shape type.
+- `getHalfExtents() : object` - Gets shape dimensions.
+- `setHalfExtents(halfExtents : object)` - Sets shape dimensions.
+- `getLocalOffset() : object` - Gets local shape offset.
+- `setLocalOffset(offset : object)` - Sets local shape offset.
+- `getLocalRotation() : object` - Gets local shape rotation.
+- `setLocalRotation(rotation : object)` - Sets local shape rotation.
+- `getFriction() : real` - Gets friction.
+- `setFriction(friction : real)` - Sets friction.
+- `getRestitution() : real` - Gets restitution.
+- `setRestitution(restitution : real)` - Sets restitution.
+- `getMass() : real` - Gets bone mass.
+- `setMass(mass : real)` - Sets bone mass.
+- `getLinearDamping() : real` - Gets linear damping.
+- `setLinearDamping(damping : real)` - Sets linear damping.
+- `getAngularDamping() : real` - Gets angular damping.
+- `setAngularDamping(damping : real)` - Sets angular damping.
+- `getAnimatedLayer() : real` - Gets animated collision layer.
+- `setAnimatedLayer(layer : int32)` - Sets animated collision layer.
+- `getSimulatingMotionQuality() : real` - Gets simulating motion quality.
+- `setSimulatingMotionQuality(quality : int32)` - Sets simulating motion quality.
+- `getJointType() : real` - Gets joint type (`GM3D_EPhysicsConstraintType`).
+- `setJointType(jointType : int32)` - Sets joint type.
+- `getJointPivot() : object` - Gets local joint pivot.
+- `setJointPivot(pivot : object)` - Sets local joint pivot.
+- `getJointPivotParent() : object` - Gets parent joint pivot.
+- `setJointPivotParent(pivot : object)` - Sets parent joint pivot.
+- `getJointHingeAxis() : object` - Gets hinge axis.
+- `setJointHingeAxis(axis : object)` - Sets hinge axis.
+- `getJointHingeNormal() : object` - Gets hinge normal.
+- `setJointHingeNormal(normal : object)` - Sets hinge normal.
+- `getJointTwistAxis() : object` - Gets twist axis.
+- `setJointTwistAxis(axis : object)` - Sets twist axis.
+- `getJointLimitsEnabled() : bool` - Gets whether joint limits are enabled.
+- `setJointLimitsEnabled(enabled : bool)` - Enables or disables joint limits.
+- `getJointLimitMin() : real` - Gets minimum hinge angle.
+- `setJointLimitMin(value : real)` - Sets minimum hinge angle.
+- `getJointLimitMax() : real` - Gets maximum hinge angle.
+- `setJointLimitMax(value : real)` - Sets maximum hinge angle.
+- `getJointHalfConeAngle() : real` - Gets cone half-angle.
+- `setJointHalfConeAngle(angle : real)` - Sets cone half-angle.
+- `getJointHalfTwistAngle() : real` - Gets twist half-angle.
+- `setJointHalfTwistAngle(angle : real)` - Sets twist half-angle.
+
+### GM3D_Ragdoll
+
+**Constructor:**
+
+`new GM3D_Ragdoll(bones : array)`
+
+**Properties:**
+
+- `boneCount : real` - Gets bone count.
+
+**Methods:**
+
+- `getBone(boneIndex : int32) : any` - Gets bone at index, or undefined if out of range.
+- `addExtraCollisionExclusion(boneIndexA : int32, boneIndexB : int32)` - Excludes collision between two bones.
+
+### GM3D_RagdollComponent
+
+**Constructor:**
+
+`new GM3D_RagdollComponent()`
+
+**Properties:**
+
+- `state : real` - Gets ragdoll state (`GM3D_ERagdollState`).
+- `boneCount : real` - Gets resolved bone count.
+
+**Methods:**
+
+- `getRagdoll() : any` - Gets the assigned ragdoll, or undefined if unset.
+- `setRagdoll(ragdoll : object)` - Sets the ragdoll.
+- `getBoneNode(boneIndex : int32) : any` - Gets the bone node, or undefined if unavailable.
 
 ### GM3D_Terrain
 
@@ -1694,3 +1789,9 @@ change in future!
 
 - `Left = 0` - Enum value.
 - `Right = 1` - Enum value.
+
+### GM3D_ERagdollState
+
+- `Animated = 0` - All bones are Kinematic and follow animation.
+- `Simulating = 1` - Bones are Dynamic and physics-driven.
+- `BlendingToAnimation = 2` - Bones are interpolating from simulation back to animation.
