@@ -18,10 +18,11 @@ samples = [
 	objSample_6_FPS,
 	objSample_7_Terrain,
 	objSample_8_Ragdoll,
+	objSample_9_Navigation,
 ];
 
 // The current sample index
-sampleIdx = 0;
+sampleIdx = 9;
 
 // Load UI fonts
 var _fontPath = working_directory + "Kenney Future.ttf";

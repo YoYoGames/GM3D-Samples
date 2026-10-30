@@ -9,8 +9,7 @@ if (mouse_check_button(mb_right))
 var _prevGroundState = playerGroundState;
 var _isSteepGround = (_prevGroundState == GM3D_ECharacterGroundState.OnSteepGround);
 var _isGrounded =
-	(_prevGroundState == GM3D_ECharacterGroundState.OnGround) ||
-	(_prevGroundState == GM3D_ECharacterGroundState.NotSupported);
+	_prevGroundState == GM3D_ECharacterGroundState.OnGround;
 
 if (keyboard_check_pressed(ord("P")))
 {
@@ -84,6 +83,12 @@ if (_jumpPressed)
 	}
 }
 
+if (_didJump)
+{
+	// Do not let the stick-to-ground sweep reattach a jumping character.
+	physicsWorld.setCharacterStickToGroundEnabled(playerNode, false);
+}
+
 if (_isGrounded)
 {
 	if (playerVerticalVel < 0.0)
@@ -102,6 +107,24 @@ var _nextVelocity = new GM3D_Vec3(
 	playerVerticalVel,
 	_moveDir.z * _horizontalSpeed
 );
+
+// Move the elevator smoothly between its lower and upper stops.
+platformPhase += DELTA_SECONDS * (2.0 * pi / 10.0);
+platformTarget = -2.5 + 2.5 * cos(platformPhase);
+physicsWorld.setConstraintMotorTargetPosition(platformConstraint, platformTarget);
+
+// CharacterVirtual does not inherit the support body's velocity automatically.
+// Add the actual support-body velocity while grounded so a moving platform carries the character along.
+var _supportVelocity = new GM3D_Vec3();
+if (_isGrounded && !_didJump)
+{
+	var _groundNode = physicsWorld.getCharacterGroundNode(playerNode);
+	if (_groundNode != undefined)
+	{
+		_supportVelocity = physicsWorld.getLinearVelocity(_groundNode);
+		_nextVelocity.add(_supportVelocity);
+	}
+}
 
 if (_isSteepGround)
 {
@@ -126,9 +149,7 @@ if (_isSteepGround)
 				{
 					_slideDir.normalize();
 					var _slideSpeed = slopeSlideSpeed * _slideSteepness;
-					_nextVelocity.x += _slideDir.x * _slideSpeed;
-					_nextVelocity.y += _slideDir.y * _slideSpeed;
-					_nextVelocity.z += _slideDir.z * _slideSpeed;
+					_nextVelocity.addScaledVector(_slideDir, _slideSpeed);
 				}
 			}
 		}
@@ -150,11 +171,22 @@ physicsWorld.interpolateForRender();
 
 playerGroundState = physicsWorld.getCharacterGroundState(playerNode);
 var _groundedNow =
-	(playerGroundState == GM3D_ECharacterGroundState.OnGround) ||
-	(playerGroundState == GM3D_ECharacterGroundState.NotSupported);
+	playerGroundState == GM3D_ECharacterGroundState.OnGround;
+var _currentGroundNode = physicsWorld.getCharacterGroundNode(playerNode);
+var _onElevatorNow =
+	_currentGroundNode != undefined &&
+	_currentGroundNode.name == platformNode.name;
+var _elevatorMotionLostSupport =
+	wasOnElevator &&
+	!_onElevatorNow &&
+	!_didJump;
+var _animationGrounded = _groundedNow || _elevatorMotionLostSupport;
+wasOnElevator = _onElevatorNow;
 
 if (_groundedNow)
 {
+	physicsWorld.setCharacterStickToGroundEnabled(playerNode, true);
+
 	if (!_isGrounded || playerVerticalVel <= 0.0)
 	{
 		jumpCount = 0;
@@ -168,16 +200,43 @@ if (_groundedNow)
 
 playerVel = physicsWorld.getCharacterVelocity(playerNode);
 
+// Jolt clips upward velocity when the capsule hits a platform underside.
+// Clear the script-side jump velocity as well, otherwise it is re-issued every frame.
+if (playerVerticalVel > 0.0 && playerVel.y <= 0.05)
+{
+	var _contacts = physicsWorld.getCharacterContacts(playerNode);
+	for (var _contactIdx = 0; _contactIdx < array_length(_contacts); ++_contactIdx)
+	{
+		if (_contacts[_contactIdx].normal.y < -0.5)
+		{
+			playerVerticalVel = 0.0;
+			avatarWasAscending = false;
+			break;
+		}
+	}
+}
+
 if (avatarAnimComp != undefined)
 {
-	var _speedPlanar = sqrt(playerVel.x * playerVel.x + playerVel.z * playerVel.z);
+	// Exclude support-body motion from animation state and playback speed.
+	var _relativePlayerVelocity = playerVel.clone().sub(_supportVelocity);
+	var _speedPlanar = sqrt(
+		_relativePlayerVelocity.x * _relativePlayerVelocity.x
+		+ _relativePlayerVelocity.z * _relativePlayerVelocity.z
+	);
 	var _isMoving = _speedPlanar > 0.25;
-	var _isSprinting = _groundedNow && _isMoving && _isSprintHeld;
-	var _isAscending = (!_groundedNow) && (playerVel.y > 0.05);
-	var _isFalling = (!_groundedNow) && (playerVel.y <= 0.0);
+	var _isSprinting = _animationGrounded && _isMoving && _isSprintHeld;
+	var _isAscending =
+			(!_animationGrounded) &&
+			(_didJump || avatarWasAscending) &&
+			(_relativePlayerVelocity.y > 0.05);
+	var _isFalling =
+			(!_animationGrounded) &&
+			!_didJump &&
+			(_relativePlayerVelocity.y <= 0.0);
 
 	var _targetAnim = avatarIdleAnim;
-	if (_groundedNow)
+	if (_animationGrounded)
 	{
 		if (_isMoving)
 		{
@@ -188,7 +247,7 @@ if (avatarAnimComp != undefined)
 	{
 		_targetAnim = avatarFallAnim;
 	}
-	else if (avatarJumpAnim >= 0)
+	else if (_isAscending && avatarJumpAnim >= 0)
 	{
 		_targetAnim = avatarJumpAnim;
 	}

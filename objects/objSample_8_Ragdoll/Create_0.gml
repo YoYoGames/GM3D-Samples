@@ -97,7 +97,8 @@ _groundShape.setShapeType(GM3D_EPhysicsShapeType.Box);
 // Convert the world thickness to local space.
 var _groundHalfThickness = (characterHeight * 0.25) / _groundScale;
 _groundShape.setHalfExtents(new GM3D_Vec3(_groundMeshSize * 0.5, _groundHalfThickness, _groundMeshSize * 0.5));
-_groundShape.setLocalOffset(new GM3D_Vec3(0.0, _groundMeshTop - _groundHalfThickness, 0.0));
+// Compound child offsets remain local to the physics node, so convert the asset-space offset to the node's scaled space.
+_groundShape.setLocalOffset(new GM3D_Vec3(0.0, (_groundMeshTop - _groundHalfThickness) * _groundScale, 0.0));
 groundNode.addComponent(_groundShape);
 scene.update(0.0);
 physicsWorld.addNode(groundNode);
@@ -271,7 +272,12 @@ _launchCrate = function ()
 	var _shape = new GM3D_PhysicsShapeComponent();
 	_shape.setShapeType(GM3D_EPhysicsShapeType.Box);
 	_shape.setHalfExtents(crateHalfExtents);
-	_shape.setLocalOffset(crateShapeOffset);
+	// Compound child offsets remain local to the physics node, so convert the asset-space center to the node's scaled space.
+	_shape.setLocalOffset(new GM3D_Vec3(
+		crateShapeOffset.x * crateScale,
+		crateShapeOffset.y * crateScale,
+		crateShapeOffset.z * crateScale
+	));
 	_node.addComponent(_shape);
 
 	// Register the body after updating the scene.

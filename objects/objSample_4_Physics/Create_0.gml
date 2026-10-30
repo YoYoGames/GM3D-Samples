@@ -452,9 +452,52 @@ for (var _coinIdx = 0; _coinIdx < coinsTotal; ++_coinIdx)
 	}
 }
 
-// Resolve transforms first, then register static colliders with physics.
+// A dynamic elevator platform constrained to the static world on Y.
+platformNode = scene.createNode("MovingPlatform");
+platformNode.setLocalPosition(new GM3D_Vec3(0.0, 1.5, -2.0));
+
+var _platformBody = new GM3D_PhysicsBodyComponent();
+_platformBody.setMotionType(GM3D_EPhysicsMotionType.Dynamic);
+_platformBody.setLayer(GM3D_EPhysicsLayer.Default);
+_platformBody.setMass(80.0);
+_platformBody.setAllowSleeping(false);
+
+var _platformShape = new GM3D_PhysicsShapeComponent();
+_platformShape.setShapeType(GM3D_EPhysicsShapeType.Box);
+_platformShape.setHalfExtents(new GM3D_Vec3(1.5, 0.25, 1.5));
+_platformShape.setFriction(0.95);
+platformNode.addComponent(_platformBody);
+platformNode.addComponent(_platformShape);
+
+platformConstraint = new GM3D_PhysicsConstraintComponent();
+platformConstraint.setType(GM3D_EPhysicsConstraintType.Slider);
+platformNode.addComponent(platformConstraint);
+
+if (assetPlatformProp != undefined)
+{
+	var _platformVisual = assetPlatformProp.spawnInto(scene, platformNode);
+	if (_platformVisual != undefined)
+	{
+		_platformVisual.setLocalScale(new GM3D_Vec3(2.2, 0.75, 2.2));
+	}
+}
+
+// Resolve the world-space pivot before registering the body and constraint.
 scene.update(0.0);
 physicsWorld.syncScene();
+platformConstraint.setPivot(platformNode.getWorldPosition());
+platformConstraint.setSliderAxis(new GM3D_Vec3(0.0, 1.0, 0.0));
+platformConstraint.setLimitsEnabled(true);
+platformConstraint.setLimitMin(-5.0);
+platformConstraint.setLimitMax(0.0);
+physicsWorld.addConstraint(platformConstraint);
+physicsWorld.setConstraintMotorMode(platformConstraint, GM3D_EConstraintMotorMode.Position);
+physicsWorld.setConstraintMotorMaxForce(platformConstraint, 3500.0);
+physicsWorld.setConstraintMotorSpring(platformConstraint, 4.0, 0.9);
+physicsWorld.setConstraintMotorTargetPosition(platformConstraint, 0.0);
+platformTarget = 0.0;
+platformPhase = 0.0;
+wasOnElevator = false;
 
 // Create and configure the capsule character controller.
 playerNode = scene.createNode("physicsPlayer");
@@ -467,11 +510,12 @@ playerController.setStepHeight(playerCapsuleStepHeight);
 playerController.setMaxSlopeAngle(degtorad(55.0));
 playerController.setLayer(GM3D_EPhysicsLayer.Character);
 playerController.setMass(80.0);
-playerController.setMaxStrength(160.0);
-playerController.setPredictiveContactDistance(0.12);
+playerController.setMaxStrength(10000.0);
+playerController.setPredictiveContactDistance(0.35);
 
 playerNode.addComponent(playerController);
 physicsWorld.addCharacter(playerNode);
+physicsWorld.setCharacterStickToGroundEnabled(playerNode, true);
 physicsWorld.setCharacterVelocity(playerNode, new GM3D_Vec3());
 
 coinContactCallback = method(self, _onCoinTriggerContact);
